@@ -1,0 +1,85 @@
+---
+title: "Internal vs External Links: Differences That Matter"
+description: "Internal vs external links compared: how each affects rankings, anchors, equity, and control, plus a table of the practical differences."
+date: 2026-08-09
+category: concepts
+keywords: [internal vs external links, internal and external links]
+related: [internal-linking, anchor-text, nofollow-internal-links]
+---
+
+Internal links connect pages within the same domain; external links connect pages on different domains. Both pass link equity and anchor-text signals, but they play opposite roles in SEO: external links pointing at your site determine how much authority you have, while internal links determine how that authority is distributed and understood across your pages. You earn external links; you simply decide internal ones, which is why internal linking is the highest-control lever in SEO.
+
+## Definitions, precisely
+
+An **internal link** is any hyperlink whose source and target share a domain: `example.com/blog/espresso-grind-size` linking to `example.com/blog/dialing-in-espresso`. This includes navigation menus, footers, breadcrumbs, and in-content links, though those categories behave very differently, as we'll get to.
+
+An **external link** crosses domains, and has two directions worth naming separately:
+
+- **Backlinks (inbound external):** other sites linking to you. The currency of authority.
+- **Outbound external:** you linking to other sites: citations, sources, references.
+
+Subdomains blur the line (`blog.example.com` → `example.com`); search engines mostly treat consistent subdomain linking as internal-ish, but the clean mental model is: same site, same owner, same crawl = internal.
+
+## The comparison
+
+| Dimension | Internal links | External links (backlinks) |
+|---|---|---|
+| Who controls them | You, completely | The linking site |
+| Primary SEO role | Distribute equity, define topical relationships, aid crawling | Build domain-level authority and trust |
+| Anchor text | Yours to optimize; Google uses it to understand your pages | Theirs to write; patterns you control look manipulative |
+| Cost to create | Minutes of editing | Outreach, PR, content worth citing |
+| Risk profile | Low: worst case is wasted signal | High: schemes can attract manual actions or algorithmic discounting |
+| Scale on a typical site | Thousands | Dozens to hundreds for most sites |
+| Effect speed | Often visible within crawl cycles | Slow, compounding |
+| Crawl function | Primary discovery path for your own pages | How crawlers discover your domain at all |
+| Can you audit it fully? | Yes: one crawl sees everything | No: indexes are always partial |
+
+The single most important row is the first. Everything downstream (strategy, risk, effort) follows from who controls the link.
+
+## How each one affects rankings
+
+**External links set your ceiling.** PageRank-style authority enters your domain almost entirely through backlinks. A page on a heavily-linked domain outranks an identical page on an unlinked domain; that's the oldest result in search. You influence this with content worth citing, digital PR, and products people talk about: slow, competitive work.
+
+**Internal links decide what you do with the ceiling.** Once equity is on your domain, your internal graph routes it. A strong backlink to one blog post benefits only that post, unless the post links onward, in which case the equity flows to whatever it links. Internal links also carry something backlinks can't reliably give you: precise, controllable anchor text on every link, teaching Google what each page is about. And they set click depth, which governs how often pages get recrawled and how much equity survives the path. The mechanics of routing authority deliberately are covered in [how link equity flows through internal links](/blog/link-equity).
+
+**Outbound external links are about trust and usefulness, not leakage.** Citing sources doesn't drain your rankings. The "hoard your PageRank, never link out" era produced worse pages, not better rankings. Link out when it serves the reader; use `rel="nofollow"` or `rel="sponsored"` for paid placements, and `rel="ugc"` for user-generated content, because those attributions are about what *you* vouch for.
+
+## Anchor text: opposite strategies
+
+This is where the control asymmetry bites hardest, and where most sites get one side or the other wrong.
+
+**Internal anchors: be deliberate.** You control every one, so descriptive, keyword-relevant anchors are simply good architecture. "See our espresso grind size chart" pointing at the grind chart is exactly what users and crawlers want. Vary phrasing across sources, avoid letting one phrase dominate any target's inbound profile, and never waste an anchor on "click here." The full taxonomy (exact match, partial, branded, generic) is in the [complete guide to anchor text](/blog/anchor-text).
+
+**External anchors: keep your hands off.** A natural backlink profile is dominated by branded anchors and raw URLs, because that's how people actually cite things. When a profile fills with exact-match commercial anchors, it means someone chose them, and the only someone with that incentive is the site being linked. That footprint is what Google's link-spam systems have targeted since Penguin in 2012. Ask for links; never dictate anchors.
+
+The same phrase can be healthy internally and radioactive externally. "best budget espresso machine" as an internal anchor from your grinder review to your machine roundup: normal. The same anchor appearing in 200 guest posts: a pattern.
+
+<Callout title="The asymmetry in one sentence">
+Optimizing internal anchors is architecture; optimizing external anchors is a scheme. Same action, opposite meaning, because of who controls the link.
+</Callout>
+
+## Nofollow, sponsored, and UGC
+
+Link attributes mean different things on each side of the divide.
+
+On **outbound external** links, `nofollow`/`sponsored`/`ugc` are legitimate tools: they tell Google "don't treat this as my editorial endorsement." Since 2019 Google treats them as hints rather than directives, but they remain the correct markup for paid and untrusted links.
+
+On **internal** links, nofollow is almost always a mistake. It doesn't conserve equity for your other links: since Google's 2009 change, the equity a nofollowed link would have received simply evaporates. There are narrow exceptions (login pages, infinite faceted URL spaces), and better tools for most of them. The full argument is in [why nofollowing internal links backfires](/blog/nofollow-internal-links).
+
+## Not all internal links are equal
+
+One more distinction hides inside the "internal" category: **boilerplate vs contextual**. A link in your header appears on every page and carries no topical context; a link placed mid-paragraph, surrounded by relevant prose, with a descriptive anchor, is an editorial statement about how two pages relate. Search engines detect boilerplate blocks and weight their links accordingly.
+
+Practical consequence: a page linked only from your navigation is, for relevance purposes, close to unlinked: a contextual orphan. This is why LinkAgent's crawler deliberately ignores navigation, header, footer, and sidebar links when it builds your link graph: the graph it analyzes is the in-prose graph, the one that actually carries topical meaning. When it then scores page pairs (TF-IDF topical similarity, anchor quality, source depth, target link need) and proposes links, every anchor is an exact phrase already present in the source sentence, the same editorial standard a careful human would apply, at crawl scale.
+
+## Where to spend your effort
+
+If you're allocating a fixed number of hours between the two link types, the arithmetic favors internal work more than most SEO advice admits:
+
+- **Internal linking is fully auditable and fully fixable.** One crawl reveals every gap (orphans, misrouted equity, generic anchors) and you can fix all of it without asking anyone's permission.
+- **External linking has a long, uncertain feedback loop.** Outreach campaigns fail silently; earned links arrive on their own schedule.
+- **Internal fixes multiply external wins.** Every backlink you earn is worth more on a site whose internal graph routes equity to the pages that convert. Internal linking is the force multiplier on the harder-won asset.
+
+A sane sequence for most sites: audit and fix the internal graph first (an afternoon with an [internal linking tool](/internal-linking-tool), versus months of outreach), then pursue backlinks knowing each one will be fully exploited when it lands. The broader system (structure, anchors, hubs, maintenance) is laid out in the [complete internal linking guide](/blog/internal-linking).
+
+Internal and external links aren't competing tactics; they're two halves of one system. External links fill the tank. Internal links are the plumbing, and plumbing is the part you can fix this week.

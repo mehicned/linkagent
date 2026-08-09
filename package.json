@@ -8,7 +8,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "lint:content": "node scripts/check-content-links.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.57.0",
@@ -16,18 +17,23 @@
     "better-auth": "^1.6.25",
     "cheerio": "^1.1.0",
     "drizzle-orm": "^0.45.2",
+    "gray-matter": "^4.0.3",
     "next": "^16.0.0",
+    "next-mdx-remote": "^6.0.0",
     "pg": "^8.22.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.11",
+    "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^24.0.0",
     "@types/pg": "^8.20.3",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "drizzle-kit": "^0.31.10",
+    "schema-dts": "^2.0.0",
     "tailwindcss": "^4.1.11",
     "typescript": "^5.8.3"
   }

@@ -1,0 +1,97 @@
+---
+title: "Anchor Text Optimization Without Over-Optimizing"
+description: "Audit your anchor distribution, fix generic anchors, and apply anchor text optimization rules that improve relevance without tripping filters."
+date: 2026-08-09
+category: concepts
+keywords: [anchor text optimization]
+related: [anchor-text, internal-linking, nofollow-internal-links]
+---
+
+Anchor text optimization means making the clickable text of your links describe their targets: accurately, with variety, across every page that links in. Done right, it concentrates relevance signals on the pages you want to rank. Done wrong, it produces the templated, exact-match-everywhere profile that reads as manipulation to both algorithms and readers. The work has two halves: audit what your anchor distribution looks like today, then fix it with rules that keep it healthy.
+
+## Start with an audit, not a rewrite
+
+You can't optimize a distribution you haven't measured. For any page that matters, you want to answer one question: *what does the set of anchors pointing at this page look like?*
+
+Gather the data one of three ways:
+
+1. **Crawl your own site.** Screaming Frog, Sitebulb, or LinkAgent will list every internal link with its anchor. Filter to a target URL and export the inbound anchors.
+2. **Google Search Console** shows external anchors under Links → Top linking text. It's coarse, but it's Google's own view.
+3. **A backlink index** (Ahrefs, Semrush, Majestic) for the external side in more detail.
+
+For each important page, bucket its inbound anchors:
+
+| Bucket | Example anchors for a `/cast-iron-seasoning` guide |
+|---|---|
+| Exact match | "cast iron seasoning" |
+| Partial / phrase | "how to season a cast iron skillet", "re-season a rusty pan" |
+| Branded / navigational | "our seasoning guide", "KitchenSite's method" |
+| Generic | "read more", "this guide", "click here" |
+| URL | "example.com/cast-iron-seasoning" |
+
+Two red flags jump out of this table fast:
+
+- **Concentration:** one phrase dominating the profile. If "cast iron seasoning" is 80% of inbound anchors, the profile is monotone; later duplicates add nothing, and the pattern looks templated.
+- **Waste:** a generic bucket full of "read more." Every one of those is a link that passes equity but no meaning.
+
+A concrete threshold helps here. LinkAgent's balance rules cap any single anchor phrase at roughly one third of a target's anchor profile when proposing new links. That's a defensible manual benchmark too: if one phrase already exceeds a third of a page's inbound anchors, your next links to that page should say something else.
+
+<Callout title="Optimize the profile, not the link">
+No individual anchor is "over-optimized." Over-optimization is a property of the *distribution*: the same phrase repeated across the set of links pointing at one target. Judge anchors in aggregate, per target page.
+</Callout>
+
+## The variety rules that matter
+
+Once you can see the distribution, apply four rules when adding or editing links.
+
+**1. No phrase past ~1/3 of the profile.** Covered above. When a target's dominant anchor approaches that share, deliberately pick a different facet of the topic for the next anchor. A guide on seasoning cast iron has many honest handles: the process ("how to season"), the problem ("fix a sticky cast iron surface"), the object ("skillet maintenance").
+
+**2. Vary by facet, not by thesaurus.** Rotating "cast iron seasoning" → "seasoning cast iron" → "cast-iron seasoning" is cosmetic variety. Real variety comes from the different reasons pages link there. A recipe post links because the pan needs to be seasoned first; a product review links because the pan arrived pre-seasoned. Let each source's context supply the phrasing.
+
+**3. Exclude boilerplate from the count, and from the plan.** If every product page carries the templated sentence "Learn about our shipping policy," that's one editorial decision repeated 500 times, not 500 signals. LinkAgent deliberately excludes templated repeated sentences from linking for exactly this reason, and only counts contextual in-prose links in the first place: navigation, header, footer, and sidebar links are ignored when it builds the link graph. When you audit manually, do the same: measure the in-content anchors, because that's where the meaning is.
+
+**4. Cap volume, not just phrasing.** A flood of new inbound links with perfect anchor variety is still a flood. LinkAgent's defaults (around 1 new link per 250 words on a source page, max 8 new links per page, max 12 new inbound links per target per run) exist to keep changes gradual and page-proportional. If you're doing this by hand, "a handful of new inbound links per target per month" is the same idea.
+
+## Fixing generic anchors
+
+The highest-ROI fix in most audits is converting generic anchors to descriptive ones, because the link already exists; you're just moving the anchor onto meaningful words.
+
+The technique is almost always a shift, not a rewrite:
+
+> Before: "We covered our full methodology in another post. **Read more here**."
+>
+> After: "We covered our **full crawl methodology** in another post."
+
+Same sentence, same link target, and now the anchor says what the target is. Work through your crawl export sorted by anchor: every "here," "this post," "read more," and "learn more" gets the same treatment. On a mid-sized blog this is usually an afternoon of edits with measurable effect on how clearly your link graph describes each page.
+
+The one place to leave generic-ish anchors alone: calls to action where the surrounding block already carries the context ("Pricing" buttons, "Start free trial"). Those are UI, not prose. The audit rules in this post are about in-content links.
+
+## Internal vs external anchor strategy
+
+The optimization playbook splits sharply depending on which side of the link you control.
+
+**Internal anchors: optimize aggressively.** You control 100% of them, Google has said it uses them to understand your pages, and the downside risk is low; a repetitive internal profile mostly wastes signal rather than attracting penalties. So be deliberate: descriptive anchors everywhere, exact match used freely but not exclusively, the 1/3 concentration rule as your ceiling. Internal anchors are also where you can safely use commercial phrasing that would look suspicious in an external profile; linking your comparison post to your pricing page with "project management pricing" is normal site architecture, not a scheme.
+
+**External anchors: don't "optimize" at all.** You don't control them, and patterns of control are precisely what link-spam systems detect. An external profile heavy on branded and URL anchors is what natural linking looks like. If you're doing outreach, ask for the link, never the anchor. The only external anchor work worth doing is monitoring: watch GSC's anchor report for a sudden pile of identical commercial anchors you didn't earn, which can indicate scraped or spammy links.
+
+One related audit while you're in the link data: check that none of your internal links carry `rel="nofollow"`; it's a surprisingly common CMS or plugin artifact, and it quietly disrupts how equity and anchor signals flow. The full breakdown is in [why nofollow on internal links is almost always a mistake](/blog/nofollow-internal-links).
+
+## Where anchors come from matters most
+
+Here's the constraint that keeps anchor optimization honest: the best anchor for a link is a phrase the source sentence already contains. If the sentence discussing skillet maintenance doesn't naturally contain the phrase you want to rank for, forcing it in optimizes the anchor and ruins the sentence, and readers notice before Google does.
+
+This is the core design decision in LinkAgent: it never generates anchor text. It crawls your site, builds TF-IDF topic vectors, scores page pairs on topical similarity and anchor quality, and then proposes anchors *only* from exact phrases already present in the source sentence. An optional AI review pass validates each anchor as a verbatim substring; everything ships through an approve/reject queue so you keep editorial control. If you'd rather not run the distribution math and sentence-mining by hand, an [internal linking tool](/internal-linking-tool) that enforces these rules automatically will get you the same disciplined profile in a fraction of the time.
+
+Whether you automate or not, the standard is the same: anchors sourced from real sentences, distributed across facets of the topic, with no single phrase dominating any target's profile.
+
+## A repeatable optimization workflow
+
+1. **Crawl** the site and export all in-content internal links with anchors.
+2. **Group by target URL**; compute each target's anchor distribution.
+3. **Flag** targets where one phrase exceeds ~1/3 of inbound anchors, and targets drowning in generic anchors.
+4. **Fix generics first**: shift anchors onto the descriptive words already in the sentence.
+5. **Diversify concentrated profiles**: next links use a different facet of the topic.
+6. **Add missing links** under volume caps (proportional to source length, limited per target).
+7. **Re-crawl monthly.** New content shifts distributions; decisions should survive re-crawls, not get redone from scratch.
+
+For the foundational concepts (anchor types, how Google reads them, accessibility), start with the [complete guide to anchor text](/blog/anchor-text), and see the broader [internal linking guide](/blog/internal-linking) for how anchor strategy fits into site-wide link architecture. Anchor text optimization isn't a one-time keyword exercise; it's distribution hygiene, maintained a little at a time, on the pages that pay your bills.

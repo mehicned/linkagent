@@ -1,0 +1,84 @@
+---
+title: "Internal Linking Strategy: A Framework That Scales"
+description: "Build an internal linking strategy that scales: audit, prioritize money pages, implement with rules, and measure impact in Google Search Console."
+date: 2026-08-09
+category: guides
+keywords: [internal linking strategy]
+related: [internal-linking, topic-clusters, internal-linking-best-practices, internal-linking-for-ecommerce]
+---
+
+An internal linking strategy is a repeatable system for deciding which pages on your site link to which other pages, with what anchor text, and why. Done well, it gets new pages crawled faster, concentrates authority on the pages that earn revenue, and tells Google what each page is about before a single backlink arrives. The framework below is a four-stage loop (audit, prioritize, implement, maintain) that works whether you have 40 pages or 40,000.
+
+## Why you need a strategy, not just links
+
+Most sites don't lack internal links. They lack *deliberate* ones. The typical pattern: navigation links everywhere, a "recent posts" widget, and whatever the writer happened to remember while drafting. That produces a link graph where your homepage and category pages hoard all the internal authority while the pages you actually want to rank sit four clicks deep with two inbound links.
+
+Internal links do three jobs, and your strategy should serve all three:
+
+1. **Discovery.** Googlebot finds new URLs primarily by following [internal links](/blog/internal-linking). A page with none pointing at it (an orphan page) depends entirely on your sitemap, and sitemap-only discovery is slower and less reliable than link-based discovery.
+2. **Equity flow.** PageRank still exists, even if the toolbar died in 2016. Authority flows through links, internal ones included. Where you point links from your strongest pages is where that authority pools.
+3. **Relevance signals.** Anchor text and surrounding context tell Google what the target page is about. Fifteen internal links with anchors like "waterproof hiking boots" are a durable topical signal you fully control.
+
+A note on what counts: links buried in headers, footers, and sidebars carry far less weight than links inside body copy. Google's "reasonable surfer" patent described weighting links by how likely a user is to click them, and boilerplate links are the least likely. Your strategy should focus almost entirely on **contextual, in-prose links**. That's also why LinkAgent's crawler deliberately excludes navigation, header, footer, and sidebar links when it builds your link graph: the graph you act on should reflect the links that actually matter.
+
+## Stage 1: Audit. Know your current graph
+
+You can't route traffic through a road network you've never mapped. The audit answers four questions:
+
+- **Which pages have zero or near-zero contextual inbound links?** These are your orphans and near-orphans. Crawlers that count nav links will hide them from you: a page "linked" only from a footer is functionally orphaned.
+- **How deep is each page?** Click depth is the number of clicks from the homepage. Pages deeper than three clicks get crawled less often and rank worse, all else equal.
+- **Which pages hoard inbound links?** Usually the homepage, the blog index, and a handful of old posts. These are your strongest internal link *sources*.
+- **What anchors point at each page?** If your pricing page's inbound anchors are all "click here" and "learn more," you're wasting the relevance channel entirely.
+
+Practically: run a crawler (Screaming Frog, Sitebulb, or LinkAgent's crawler, which reads your sitemap, follows internal links, and respects robots.txt), export inbound link counts and click depth per URL, and sort ascending. The bottom of that list is your problem set.
+
+## Stage 2: Prioritize. Money pages first
+
+This is where most strategies fail. Teams fix orphans alphabetically or link whatever's newest. Instead, rank target pages by business value times link need:
+
+| Priority | Page type | Why |
+|---|---|---|
+| 1 | Money pages with few inbound links | Highest revenue impact per link added |
+| 2 | Rankable content 1–2 positions off page one | Small equity/relevance nudges move real traffic |
+| 3 | New content | Needs discovery links within days of publishing |
+| 4 | Orphaned supporting content | Fix for crawl efficiency and topical completeness |
+
+"Money page" means whatever converts: product pages, service pages, comparison pages, high-intent guides. Pull your list from analytics (pages that assist conversions) and from Search Console (pages ranking positions 5–15 for commercial queries; these have proven relevance and need a push).
+
+Then invert the question: for each priority target, **which existing pages could plausibly link to it?** The best source pages share the target's topic and already have authority. This is where topical analysis earns its keep: LinkAgent scores every page pair on topical similarity (via TF-IDF vectors), source page depth, and how badly the target needs links, so the highest-scoring suggestions are exactly "strong, relevant source → underlinked money page." If you're doing it manually, `site:yoursite.com "target topic phrase"` in Google gets you 70% of the way. Organizing content into [topic clusters](/blog/topic-clusters) makes this step nearly automatic, because every cluster page is a natural source for its pillar.
+
+## Stage 3: Implement. With rules, not vibes
+
+Adding links without constraints creates new problems: over-linked pages that read like Wikipedia, anchor profiles that look manufactured, and diminishing returns per link. Set a budget before you start:
+
+- **Density:** roughly 1 contextual link per 250 words, capped around 8 per page. A 1,500-word post comfortably supports 5–6 links; a 400-word product description supports 1–2.
+- **Inbound cap:** stop adding links to a target once it's received a reasonable batch. LinkAgent caps this at 12 new inbound links per target per run, because link 30 to the same page is worth far less than link 3 to a different one.
+- **Anchor variety:** no single anchor phrase should dominate a target's inbound anchor profile (keep any one phrase under about a third of the total). Vary between exact phrases, partial matches, and natural sentence fragments.
+- **Anchors must exist in the sentence.** Don't rewrite copy to shoehorn in an anchor. Find the sentence that already mentions the target's topic and link the phrase that's already there. This keeps prose natural and is precisely how LinkAgent works: it never invents anchor text, only wraps exact phrases already present in the source sentence.
+- **Skip templated sentences.** If the same CTA sentence appears on 200 pages, linking it 200 times is boilerplate, not a contextual signal.
+
+For the [full set of dos and don'ts, see our internal linking best practices](/blog/internal-linking-best-practices), including the outdated tactics (exact-match everywhere, nofollow sculpting) you should actively avoid.
+
+<Callout title="The scaling problem">
+Manual internal linking scales at roughly O(n²): every new page is both a potential source and a potential target against every existing page. At 50 pages you can hold the graph in your head. At 500 you cannot. This is the point where an [automated internal linking tool](/internal-linking-tool) that scores page pairs and queues suggestions for human review stops being a luxury and starts being the only way the strategy survives contact with a growing site.
+</Callout>
+
+## Stage 4: Maintain. The loop, not the project
+
+Internal linking decays. Every new post you publish is born an orphan. Every page you delete leaves dangling links. Every topic you expand shifts what "most relevant source" means. Treat maintenance as a scheduled process:
+
+- **On publish:** every new page gets 3–5 inbound links from relevant existing pages within a week, and links out to its cluster siblings and pillar.
+- **Monthly:** re-crawl, re-check orphans and depth, review new suggestions. (LinkAgent runs scheduled re-crawls, monthly, weekly, or daily, and automatically surfaces link opportunities for new posts, with approve/reject decisions surviving across crawls.)
+- **Quarterly:** re-run prioritization. Money pages change; last year's priority target may be cannibalizing this year's.
+
+## Measuring impact in Search Console
+
+You don't need fancy attribution. Google Search Console gives you everything:
+
+1. **Before you add links,** note the target page's baseline in Performance → Pages: impressions, average position, and top queries over the last 28 days.
+2. **Add the links, then annotate the date.** Batch your changes per target so cause and effect stay legible.
+3. **Check position movement at 2–6 weeks.** Internal link changes typically show up after the linking pages get recrawled. Look for average-position improvement on the queries matching your anchor text specifically; that's the relevance signal landing.
+4. **Watch crawl and indexing for orphan fixes.** URL Inspection → "Referring page" will start showing your new source pages; formerly "Discovered – currently not indexed" pages often move to indexed once real internal links point at them.
+5. **Track clicks on the links themselves** if your implementation supports it. Internal links that get clicked are links users found useful, which is the same property that makes them rank-worthy.
+
+Don't expect miracles from one link. Expect compounding: a site where every page has relevant inbound and outbound contextual links, money pages sit within two clicks of the homepage, and new content gets linked the week it ships. That's not a trick; it's just a site that's easy to crawl, easy to understand, and easy to navigate. The framework's job is to make that state the default rather than an annual cleanup project.

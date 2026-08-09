@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { HeaderAuth } from "@/components/HeaderAuth";
+import { Footer } from "@/components/marketing/Footer";
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -14,6 +15,15 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
             </span>
           </Link>
           <nav className="flex items-center gap-4 text-sm text-muted">
+            <Link href="/internal-link-checker" className="hidden sm:inline hover:text-body transition-colors">
+              Link checker
+            </Link>
+            <Link href="/blog" className="hidden sm:inline hover:text-body transition-colors">
+              Blog
+            </Link>
+            <Link href="/pricing" className="hidden sm:inline hover:text-body transition-colors">
+              Pricing
+            </Link>
             <a
               href="https://github.com/mehicned/linkagent"
               target="_blank"
@@ -30,6 +40,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-5 pb-24">{children}</main>
+      <Footer />
     </>
   );
 }

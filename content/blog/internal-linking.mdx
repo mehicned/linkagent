@@ -1,0 +1,139 @@
+---
+title: "Internal Linking: The Complete SEO Guide"
+description: "What internal links are, why they move rankings, and exactly how to audit, build, and maintain internal linking that compounds. The complete guide."
+date: 2026-08-09
+category: guides
+keywords: [internal linking, internal links, internal linking seo, what are internal links]
+related: [anchor-text, internal-linking-strategy, orphan-pages, topic-clusters]
+---
+
+Internal links are hyperlinks that point from one page on your website to another page on the same website. They are how search engines discover your pages, how authority flows between them, and how Google decides what each page is about. External backlinks get the conferences and the budgets; internal links are the ranking lever you control completely, can change this afternoon, and almost certainly underuse.
+
+This guide covers the whole discipline: what internal links do, which kinds matter, how to audit what you have, how to build what's missing, and how to keep it all from decaying the moment you publish your next post.
+
+## What are internal links?
+
+An internal link connects two pages on the same domain:
+
+```html
+<a href="/guides/heat-pumps">modern heat pumps</a>
+```
+
+That's the entire mechanism, but three properties of each link do the actual SEO work:
+
+- **The source page**: where the link lives. Links from strong, relevant, frequently-crawled pages are worth more.
+- **The target page**: where it points. Every link is a vote that the target matters.
+- **The anchor text**: the clickable words. This is the strongest on-page hint you can give Google about the target page's topic. Our [anchor text guide](/blog/anchor-text) goes deep on this.
+
+Internal links differ from external links in one crucial way: you control every variable. Source, target, anchor, placement, quantity: all editorial decisions, no outreach required.
+
+## Why internal links move rankings
+
+### 1. Discovery and crawling
+
+Google finds pages primarily by following links. A page in your sitemap but linked from nowhere gets crawled reluctantly and ranked worse; sitemaps are a hint, links are a road. Deeply buried pages (four, five clicks from the homepage) get crawled less often, which means slower indexing of updates and weaker ranking signals overall.
+
+### 2. Authority flow (link equity)
+
+When external sites link to your homepage or a popular post, that authority doesn't automatically reach the rest of your site; internal links carry it there. This is why a new page linked prominently from your strongest pages can rank in days, while the same content published as an orphan sits invisible for months. The mechanics are covered in our [link equity guide](/blog/link-equity), but the practical rule is simple: authority flows where you point it.
+
+### 3. Relevance signals
+
+Anchor text and surrounding context tell Google what the target page is about: repeatedly, from multiple angles, in your own words. A page that receives internal links with anchors like "heat pump installation costs," "what installation costs to expect," and "cost breakdown for heat pumps" has its topic established beyond ambiguity. This is also how [topic clusters](/blog/topic-clusters) work: dense internal linking within a cluster tells Google you cover the subject comprehensively.
+
+### 4. User behavior
+
+Readers who click deeper stay longer, see more of your work, and convert more often. Engagement isn't a myth ranking factor to chase, but the correlation runs in your favor: sites that are genuinely easy to navigate hold users, and everything Google measures about satisfaction improves.
+
+## Not all internal links are equal
+
+Here is the distinction most audits miss: **contextual links and boilerplate links are different animals.**
+
+Boilerplate links (navigation, footers, sidebars) appear on every page. They matter for basic reachability, but they say nothing specific about any page: when every page "endorses" every other page identically, no endorsement means much. Google's reasonable-surfer patent described weighting links by how likely a user is to click them, and a footer link to your privacy policy is nobody's next click.
+
+Contextual links (links inside your actual prose) are editorial choices. Someone decided *this sentence*, on *this page*, should point to *that page*, with *those words*. That specificity is exactly the signal search engines want.
+
+<Callout title="The orphan trap">
+A page linked only from your navigation or a category archive is a contextual orphan. Tools that count any link as "linked" will tell you it's fine. It isn't; it has zero editorial endorsements. This is why Linkagent's crawler counts only in-text links when detecting orphan pages.
+</Callout>
+
+## How to audit your internal linking
+
+A real audit answers five questions. You can answer them manually with a crawler export and a spreadsheet, or automatically with an [internal link audit](/internal-link-audit) tool; but know what you're looking for either way.
+
+### Which pages are orphans?
+
+Pages with zero (or near-zero) inbound contextual links. Common causes: posts published before a site redesign, pages missing from hub listings, content nobody remembered to link after publishing. Full workflow in our [orphan pages guide](/blog/orphan-pages).
+
+### Which pages are too deep?
+
+Count clicks from the homepage following only in-content links. Anything past three or four clicks is effectively in a basement; crawled rarely, weighted lightly. Fix depth by linking to buried pages from shallow, strong ones.
+
+### Where is authority pooling?
+
+Old posts accumulate links for years while your current money pages sit thin. List your pages by inbound internal links, then compare that list against the pages you actually want to rank. The mismatch is your to-do list.
+
+### Is anchor text working?
+
+Three failure modes: generic anchors ("click here", "read more") that waste the signal entirely; repeated exact-match anchors that look automated; and missing anchors (related pages mentioned but never linked).
+
+### What's missing entirely?
+
+The hardest question, because absent links don't show up in exports. Pages about the same topic that never reference each other are your biggest opportunities. Finding them manually means `site:yoursite.com "topic"` searches for every important page; finding them automatically is what topic modeling is for.
+
+## Building internal links: the playbook
+
+### Start from your money pages
+
+Don't link randomly toward "more internal links." Pick the pages that earn revenue or rankings, then work backwards: which existing pages *could* link to them naturally? Search your own site for the phrases those pages target. Every unlinked mention is a link waiting to be placed.
+
+### Write anchors like a human
+
+The best anchor is a phrase that already exists in the sentence. If your post says "most households qualify for state rebate programs that cover part of the install," the anchor is *state rebate programs*, not an inserted "check out our rebates guide HERE." Descriptive, varied, natural. If you have to rewrite a sentence to make a link fit, the link probably doesn't belong there.
+
+### Respect a link budget
+
+More is not better past a point; a 1,500-word post with 40 in-text links reads like a directory and dilutes every individual signal. A defensible default: **about one contextual link per 250 words**, which is Linkagent's own budget, alongside caps on how many new inbound links any single page collects at once. Details and the reasoning in [how many internal links per page](/blog/how-many-internal-links-per-page).
+
+### Link in both directions
+
+New post goes live → it links out to your relevant existing pages (easy, everyone does this) → and existing pages link back to it (crucial, almost nobody does this). The second half is what rescues new content from orphanhood. Make it a publishing-checklist item: every new page gets two to three inbound links from established pages, same day.
+
+### Structure clusters deliberately
+
+Group related content around hub pages: the hub links to every cluster member, members link up to the hub and sideways to their closest siblings. This, not URL folders, is what creates the site structure Google sees. Our [internal linking strategy guide](/blog/internal-linking-strategy) turns this into a repeatable framework.
+
+## Maintaining it (the part everyone skips)
+
+Internal linking decays by default. Every new post arrives unlinked. Every rewrite breaks old anchors. Every quarter, the gap between "audited once" and "maintained" widens. This is why internal linking is a loop, not a project:
+
+1. **On publish:** new page links out to 3–5 relevant pages; 2–3 established pages link back to it.
+2. **Monthly (or weekly at volume):** re-check for new orphans, new cluster members, and depth changes.
+3. **Quarterly:** re-run the full audit: anchor distribution, authority flow, missing connections.
+
+Manually, this discipline survives about six weeks at most organizations. This maintenance loop is precisely what we built Linkagent to automate: it re-crawls your site on a schedule, finds what's new and what's newly broken, suggests links with anchors pulled from your existing sentences, and ships approved links through a small script: an [internal linking tool](/internal-linking-tool) that treats linking as the continuous process it actually is.
+
+## Common internal linking mistakes
+
+| Mistake | Why it hurts | Fix |
+| --- | --- | --- |
+| Counting nav/footer links as "linked" | Contextual orphans stay invisible | Audit in-text links only |
+| Exact-match anchor on every link | Automation footprint, over-optimization | Vary anchors; cap repetition |
+| Linking only from new posts to old | New content stays orphaned | Add inbound links on publish day |
+| Nofollow on internal links | Wastes crawl signals for nothing | Remove it; see [nofollow on internal links](/blog/nofollow-internal-links) |
+| One mega-audit, then nothing | Decay resumes immediately | Schedule the loop |
+| 40+ links per post | Dilutes every signal, reads like spam | Budget ~1 per 250 words |
+
+## Measuring whether it worked
+
+Watch three things in Google Search Console, per target page, over the 4–8 weeks after adding links:
+
+- **Impressions**: the earliest mover; more crawl attention and better topical understanding show up here first.
+- **Average position** for the target queries: the point of the exercise.
+- **Crawl stats** for previously-deep pages: links from shallow pages measurably increase crawl frequency.
+
+Internal links are not magic; they amplify content that deserves to rank. But on any site past fifty pages, some of your best content is currently under-linked, and connecting it properly is the highest-leverage hour available in SEO.
+
+## Start with a picture of where you stand
+
+Everything above starts with the same first step: knowing your current link graph. Run a crawl, find the orphans, see the missing connections, then work the playbook.

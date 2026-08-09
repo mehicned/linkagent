@@ -1,0 +1,115 @@
+---
+title: "The 7 Best Internal Linking Tools in 2026 (Tested)"
+description: "Seven internal linking tools compared on platform support, approach, and honesty about what they actually do. Includes an open-source option."
+date: 2026-08-09
+category: tools
+keywords: [best internal linking tools, internal linking tools]
+related: [best-ai-seo-tools, seo-automation-tools, internal-linking]
+---
+
+The best internal linking tool depends on where your site lives and how much of the work you want automated. If you want an open-source tool that works on any platform and only suggests anchors that already exist in your copy, LinkAgent is the strongest option. If you want suggestions inside the WordPress editor while you draft, Link Whisper is still the tool to beat. Below are seven tools we actually ran against real sites, with an honest verdict on who each one is best for.
+
+## How we evaluated these tools
+
+Internal linking tools sound interchangeable in their marketing, but they differ in ways that matter a lot in practice. We looked at four things:
+
+1. **Platform support.** Does it only work on WordPress, or on any site it can crawl?
+2. **Approach.** Does it understand what pages are about (semantic analysis), or does it match keywords you configure by hand?
+3. **Anchor honesty.** Does it use text that already exists on your pages, or does it invent phrases that then need to be wedged into your prose?
+4. **Implementation.** Does it actually place the links, or just report problems and leave the work to you?
+
+That last point splits the market cleanly. Crawlers like Screaming Frog and Ahrefs will tell you a page is an orphan; they will not fix it. Tools like Link Whisper and LinkAgent close the loop. Both categories are useful; they are just different jobs. If you're new to the discipline itself, start with our complete guide to [internal linking](/blog/internal-linking) and come back; the tool matters less than the strategy it executes.
+
+## 1. LinkAgent: best open-source option, works on any platform
+
+**Full disclosure: LinkAgent is our tool.** We built it, so read this section with that in mind, and read the competitor sections below, where we genuinely point out when someone else is the better pick.
+
+LinkAgent crawls your site the way a search engine would: it reads your sitemap, follows internal links, and respects robots.txt. From the crawl it builds an in-text link graph, deliberately ignoring navigation and footer links, because those boilerplate links exist on every page and tell you nothing about which pages editorially endorse each other. It then runs TF-IDF topic analysis and clustering to figure out which pages are about the same things, and scores link opportunities on topical similarity, anchor quality, source page depth, and how badly the target page needs links.
+
+Three design decisions set it apart:
+
+- **Anchors are never invented.** Every suggested anchor is an exact phrase that already exists in a sentence on the source page. Your content is never rewritten: a link is wrapped around words you already published. An optional Claude AI review pass validates anchors, but the tool works fully without any AI key.
+- **It's the only open-source option in this list.** AGPL-3.0, self-hostable, and free while in beta. Every other tool here is closed source.
+- **It ships links on any platform.** A 2 KB script, a WordPress plugin, or a JSON API. Your choice. Every suggestion goes through an approve/reject review queue, and your decisions survive re-crawls. Scheduled re-crawls pick up new posts and link them automatically.
+
+It also enforces restraint: roughly one new link per 250 words (capped at 8 per page), a maximum of 12 new inbound links per target, and anchor diversity so you don't hammer one page with identical anchor text.
+
+**Best for:** anyone not on WordPress, anyone who wants to self-host, and WordPress users who want semantic suggestions without their prose being rewritten. You can [run a free scan of your site](/internal-linking-tool) without creating an account. If you're weighing it directly against the market leader, we wrote up the differences in detail in our [Link Whisper comparison](/alternatives/link-whisper).
+
+## 2. Link Whisper: best for linking while you write in WordPress
+
+Link Whisper is the most established name in this space, and it earns it. It's a WordPress plugin (a Shopify version also exists) that suggests internal links *as you write*: you draft a post, and relevant link suggestions appear right in the editor. It also does bulk suggestions across existing content and produces orphan page reports.
+
+The in-editor workflow is the killer feature, and it's one LinkAgent doesn't replicate. If your team lives in the WordPress editor and you want linking to be part of the drafting habit rather than a separate maintenance task, Link Whisper is genuinely the better choice. The trade-offs: it's a paid yearly license, closed source, and WordPress-centric. Its suggestions are also broader-brush than semantic-vector approaches; expect to reject a fair number.
+
+**Best for:** WordPress writers who want link suggestions inside the editor at drafting time. See our full [Link Whisper alternative breakdown](/alternatives/link-whisper) for a feature-by-feature look.
+
+## 3. LinkBoss: best for bulk silo interlinking on WordPress
+
+LinkBoss is a web app that connects to your WordPress site and applies NLP to understand your content. Its standout capability is bulk and silo interlinking: define a topical silo, and it will interlink the whole group in one operation. For large WordPress sites organized into strict content silos (think affiliate sites with hundreds of posts per vertical), that's a real time-saver.
+
+It's subscription-based, closed source, and WordPress-focused. The bulk operations are powerful but deserve care: mass-applying links without review is exactly the kind of automation that produces over-optimized anchor patterns. Our [LinkBoss comparison](/alternatives/linkboss) covers where each tool fits.
+
+**Best for:** large WordPress sites with a deliberate silo architecture and an operator willing to review bulk output.
+
+## 4. LinkStorm: best closed-source cross-platform option
+
+LinkStorm takes a similar architectural position to LinkAgent: it's a web app that crawls any site and implements links via a snippet, so it isn't tied to WordPress. It uses AI to generate suggestions and works across platforms.
+
+If you want a platform-agnostic tool but prefer a managed subscription service over self-hosting open source, LinkStorm is the natural comparison. The differences come down to philosophy: LinkStorm is closed source and subscription-priced, and its AI-generated suggestions don't carry LinkAgent's constraint that anchors must be exact phrases already in your copy. We put the two head-to-head in our [LinkStorm comparison](/alternatives/linkstorm).
+
+**Best for:** non-WordPress sites that want a managed SaaS and don't need self-hosting or source access.
+
+## 5. Internal Link Juicer: best free-tier keyword automation for WordPress
+
+Internal Link Juicer is a different animal: it's dictionary-based, not semantic. You configure keywords per post, and the plugin automatically links those keywords wherever they appear across your site. There's a usable free tier with a paid upgrade.
+
+The honest assessment: this is automation without understanding. It has no idea what your pages are about; it matches the strings you told it to match. That makes it predictable and cheap, but it also means the burden of relevance judgment stays entirely on you, and careless keyword configs produce repetitive exact-match anchors at scale. Configured conservatively, it's a fine budget option. See our [Internal Link Juicer comparison](/alternatives/internal-link-juicer) for details.
+
+**Best for:** budget-conscious WordPress sites with a small, well-defined keyword map and the discipline to configure it carefully.
+
+## 6. Linkilo: best for anchor and cannibalization reporting on WordPress
+
+Linkilo is a paid WordPress plugin that pairs link suggestions with reporting most competitors skip: anchor text distribution reports and keyword cannibalization detection. If two of your posts compete for the same query, Linkilo will surface it, useful intelligence that goes beyond pure link placement.
+
+It's closed source, paid, and WordPress-only. The suggestion engine is solid if less distinctive than the reporting layer. Our [Linkilo comparison](/alternatives/linkilo) goes deeper.
+
+**Best for:** WordPress sites that want linking plus diagnostic reports on anchors and cannibalization in one plugin.
+
+## 7. Your crawler (Screaming Frog / Ahrefs / Semrush): best for audits, not implementation
+
+Every serious SEO already owns a crawler, and it belongs on this list precisely because of what it *doesn't* do. Screaming Frog will give you the most thorough one-off technical audit of your internal link structure available anywhere: orphan pages, click depth, redirect chains through internal links, anchor text exports. Ahrefs and Semrush surface internal linking issues alongside their broader site audits.
+
+But these tools report; they never implement. Finding 200 orphan pages is an afternoon. Fixing them by hand is a quarter. If your need is a one-time technical audit (a migration, a due-diligence review), Screaming Frog is unambiguously the right tool and no dedicated linking tool replaces it. If your need is ongoing link placement, pair a crawler with an implementation tool from this list.
+
+**Best for:** one-off technical audits and migration QA.
+
+<Callout title="Report vs. implement: know which you're buying">
+The single biggest source of buyer's remorse in this category is expecting a crawler to place links or expecting a linking tool to be a full technical auditor. Ahrefs, Semrush, and Screaming Frog diagnose. LinkAgent, Link Whisper, LinkBoss, LinkStorm, Internal Link Juicer, and Linkilo treat. Most mature setups use one of each.
+</Callout>
+
+## Comparison table
+
+| Tool | Platform support | Approach | Open source | Implementation |
+|---|---|---|---|---|
+| LinkAgent | Any platform | TF-IDF semantic analysis + clustering | Yes (AGPL-3.0) | 2 KB script, WP plugin, or JSON API |
+| Link Whisper | WordPress (+ Shopify) | Suggestion engine, in-editor | No | WP plugin inserts links |
+| LinkBoss | WordPress | NLP, bulk/silo interlinking | No | WP connection |
+| LinkStorm | Any platform | Crawl + AI suggestions | No | Snippet |
+| Internal Link Juicer | WordPress | Keyword dictionary matching | No | WP plugin auto-links keywords |
+| Linkilo | WordPress | Suggestions + anchor/cannibalization reports | No | WP plugin |
+| Screaming Frog / Ahrefs | Any platform | Crawl and report only | No | None (manual) |
+
+## The bottom line
+
+Match the tool to your situation rather than the marketing:
+
+- **Any platform, open source, anchors from your existing copy:** LinkAgent.
+- **Linking inside the WordPress editor while drafting:** Link Whisper.
+- **Bulk silo operations on a big WordPress site:** LinkBoss.
+- **Managed SaaS for non-WordPress sites:** LinkStorm.
+- **Cheap keyword-based automation:** Internal Link Juicer.
+- **Linking plus cannibalization reports:** Linkilo.
+- **One-off audit:** Screaming Frog.
+
+Whichever you pick, the tool is only as good as the strategy behind it. Our guides to the [best AI SEO tools](/blog/best-ai-seo-tools) and [SEO automation](/blog/seo-automation-tools) cover how internal linking fits into the wider stack.

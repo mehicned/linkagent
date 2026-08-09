@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const LINKAGENT_DEFAULT_HOST = 'https://linkagent-mehicneds-projects.vercel.app';
+const LINKAGENT_DEFAULT_HOST = 'https://linkagent.app';
 
 function linkagent_get_key() {
 	return trim( (string) get_option( 'linkagent_site_key', '' ) );

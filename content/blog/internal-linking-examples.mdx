@@ -1,0 +1,95 @@
+---
+title: "Internal Linking Examples Worth Copying"
+description: "Six internal linking examples with before/after sentences: guide-to-cluster, blog-to-product, docs cross-refs, glossary links, and more."
+date: 2026-08-09
+category: guides
+keywords: [internal linking examples, internal link example]
+related: [internal-linking, internal-link-building, anchor-text]
+---
+
+The best internal linking examples share one property: the link wraps a phrase the sentence already contained, pointing at a page the reader plausibly wants next. Below are six patterns (guide→cluster, blog→product, docs cross-references, glossary linking, news→evergreen, and stats-page magnets), each with a concrete before/after sentence you can copy. Steal the patterns, not the URLs.
+
+## What makes an example worth copying
+
+Before the patterns, the standard. A good contextual link has four traits:
+
+1. **The anchor already exists in the sentence.** No rewriting copy to shoehorn a keyword in. If the sentence doesn't naturally mention the target's topic, it's the wrong sentence.
+2. **The anchor describes the target.** A reader should predict what's behind the link before clicking.
+3. **It's in body prose, not boilerplate.** Contextual links carry the weight; nav, footer, and sidebar links are heavily discounted (and worth excluding from your analysis entirely).
+4. **The reader benefits.** Every pattern below works because the link answers a question the reader was about to have.
+
+That first trait is strict enough that LinkAgent enforces it as an invariant: every anchor it suggests is an exact phrase already present in the source sentence, never invented text. It's a good discipline even when linking by hand. With that bar set, the patterns.
+
+## 1. Guide → cluster (the pillar pattern)
+
+A long pillar guide mentions a dozen subtopics; each mention links to the dedicated deep-dive. This is the backbone of the topic-cluster model and the foundation of any [internal linking structure that ranks](/blog/internal-linking).
+
+> **Before:** "Once your pages are indexed, the next constraint is crawl budget; large sites often find Google ignores half their URLs."
+>
+> **After:** "Once your pages are indexed, the next constraint is **crawl budget**; large sites often find Google ignores half their URLs." (anchor "crawl budget", target `/blog/crawl-budget`).
+
+And the reverse direction, every cluster page links up to the pillar:
+
+> "Crawl budget is one lever among many; our complete guide to **technical SEO** covers where it fits." (anchor "technical SEO", target `/guides/technical-seo`).
+
+Why it works: the pillar accumulates inbound anchors from every cluster page ("technical SEO," "technical SEO audit," "the technical side of SEO"; varied, all descriptive), while each cluster page inherits authority from the pillar. The bidirectionality is the point; one-way pillars leak.
+
+## 2. Blog → product (the ecommerce money pattern)
+
+Content teams write "how to choose X" posts; the product catalog sells X. The link between them is the highest-converting internal link on most ecommerce sites and the most commonly missing one.
+
+> **Before:** "For winter trail running you want an aggressive lug pattern; most waterproof trail running shoes trade some breathability for that protection."
+>
+> **After:** "For winter trail running you want an aggressive lug pattern; most **waterproof trail running shoes** trade some breathability for that protection." (anchor "waterproof trail running shoes", target `/collections/waterproof-trail-running-shoes`).
+
+Link the *category* page from broad advice content, and specific *product* pages only when the sentence names a specific product. Category pages are the ones starving: nobody externally links to `/collections/waterproof-trail-running-shoes`, so internal links are frequently the only link signals those URLs ever receive. This pattern is the core of [internal link building](/blog/internal-link-building): treat your own blog as the outreach list your category pages will never get elsewhere.
+
+## 3. Docs cross-references (the developer pattern)
+
+Documentation naturally mentions prerequisite and adjacent concepts. Linking them turns docs from a filing cabinet into a graph, and docs pages tend to earn external backlinks, making them strong equity sources.
+
+> **Before:** "Before configuring webhooks, generate an API key with the `events:read` scope."
+>
+> **After:** "Before configuring webhooks, **generate an API key** with the `events:read` scope." (anchor "generate an API key", target `/docs/authentication#api-keys`).
+
+Two docs-specific refinements: link to the *section* (fragment) when the target page is long, and resist linking the same term more than once per page; first natural mention only. Docs are also where templated sentences flourish ("See our API reference for details" on 80 pages); repeated boilerplate like that shouldn't be part of your linking pattern or your analysis, which is why LinkAgent excludes templated repeated sentences when proposing links.
+
+## 4. Glossary linking (the definition pattern)
+
+If you maintain a glossary, every substantive use of a defined term across your site is a linking opportunity, but ration it.
+
+> **Before:** "The scanner flags pages whose canonical tag points at a different URL."
+>
+> **After:** "The scanner flags pages whose **canonical tag** points at a different URL." (anchor "canonical tag", target `/glossary/canonical-tag`).
+
+Why it works: glossary pages collect dozens of inbound links with naturally consistent-but-varied anchors and rank surprisingly well for "what is X" queries, then pass that authority onward via their own links to your deeper guides. The failure mode is auto-linking *every* occurrence of every term, which turns pages into blue soup. Rule of thumb: one glossary link per term per page, only where the term is load-bearing, and keep total in-content links around 1 per 250 words.
+
+## 5. News → evergreen (the freshness pattern)
+
+News and announcement posts earn short-lived attention spikes: social traffic, newsletter clicks, sometimes external links. They then decay. Point that temporary equity at pages with permanent value.
+
+> **Before:** "Google's March update again rewarded sites with strong topical organization, hitting thin affiliate pages hardest."
+>
+> **After:** "Google's March update again rewarded sites with strong **topical organization**, hitting thin affiliate pages hardest." (anchor "topical organization", target `/guides/topic-clusters`).
+
+Why it works: the news post is at its most authoritative in its first weeks, exactly when it's being crawled most often. An evergreen target linked from every relevant news post accumulates a steady drip of contextual links over time without anyone running a campaign. The reverse also matters: evergreen pages should *not* link to stale news (dead-end for readers), so review these periodically.
+
+## 6. Stats page magnets (the citation pattern)
+
+A well-maintained statistics roundup ("Email Marketing Statistics") attracts external backlinks from writers who need a citation. That makes it one of your strongest pages, and most sites let all that equity pool there uselessly. The pattern: link from the stats page's own prose to your money and cluster pages.
+
+> **Before:** "Open rates tell you less than they used to; since Apple's Mail Privacy Protection, click-based metrics are the reliable signal for email deliverability work."
+>
+> **After:** "Open rates tell you less than they used to; since Apple's Mail Privacy Protection, click-based metrics are the reliable signal for **email deliverability** work." (anchor "email deliverability", target `/guides/email-deliverability`).
+
+Every stat in the roundup relates to some topic you cover; each is a natural sentence for a contextual link. The stats page becomes a transformer: external authority in, internal distribution out.
+
+<Callout title="The pattern behind the patterns">
+Every example above is "strong or well-trafficked source → underlinked, valuable target, anchored on a phrase already in the sentence." If you remember nothing else, audit your ten strongest pages and ask what they link to in their body copy. On most sites, the answer is: almost nothing.
+</Callout>
+
+## Copying these at scale
+
+Doing this by hand means, for every target page, hunting through your site for sentences that mention its topic (workable at 50 pages, hopeless at 500). The mechanical version of the hunt: crawl the site, build topic vectors for every page, and score page pairs by topical similarity, source strength, and target need, surfacing the exact sentences where an anchor phrase already exists. That's what an [internal linking tool](/internal-linking-tool) automates: the six patterns above fall out naturally, because "blog post highly similar to category page, containing the category's key phrase in a sentence, category has few inbound links" *is* pattern #2, expressed as a score.
+
+Whether you link by hand or by queue, hold every link to the four traits from the top: real sentence, descriptive anchor, body placement, reader benefit. Anchor craft is its own skill; the [anchor text guide](/blog/anchor-text) covers variety, length, and the profile-level limits that keep a target's inbound anchors looking like language instead of a spreadsheet.

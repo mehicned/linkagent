@@ -1,0 +1,101 @@
+---
+title: "Internal Link Building: The Cheapest Links You'll Ever Get"
+description: "Internal link building gets you relevant, controllable links for free. A backlink-campaign-grade process: find sources, pick anchors, track results."
+date: 2026-08-09
+category: guides
+keywords: [internal link building]
+related: [internal-linking-strategy, internal-linking-examples, link-equity]
+---
+
+Internal link building is the practice of systematically adding links between your own pages to push authority and relevance toward the pages you want to rank. It delivers much of what a backlink campaign delivers (equity flow, anchor-text signals, faster discovery), except the links cost nothing, ship the same day, and you control every anchor. The strange part is that most teams spend five figures a month chasing external links while their own site's link graph goes unmanaged.
+
+## Why internal links deserve backlink-campaign rigor
+
+Think about what you actually pay for in link building: a relevant page, editorially placing a link, with a sensible anchor, in body copy. Now inventory what you already own. If you've published 200 blog posts, you own 200 relevant pages that will "editorially place" any link you want, today, with any anchor that fits the sentence.
+
+Internal links are not identical to backlinks: they don't bring new authority *into* your domain; they route the authority you already have. But routing matters enormously:
+
+- **Equity flow.** Your homepage and top-linked posts hold most of your site's [link equity](/blog/link-equity). Every contextual link from those pages hands a share of it to the target. A money page linked from your five strongest pages inherits real authority; the same page orphaned inherits nothing.
+- **Anchor signals at scale.** Google reads internal anchor text as a description of the target. You will never convince 15 external sites to link to your comparison page with useful anchors. You can do it internally in an afternoon.
+- **Ranking pages you can't build backlinks to.** Nobody links to your category pages or your mid-funnel comparison posts. Internal links are frequently the *only* link signal those pages will ever get.
+
+One caveat that matters: only contextual links count for this, the mechanism our [guide to internal linking](/blog/internal-linking) covers in depth. A link in your footer is not "a link from every page" in any meaningful sense; boilerplate links are heavily discounted. When LinkAgent builds a site's link graph, it excludes navigation, header, footer, and sidebar links entirely and counts only in-prose links, because that's the graph Google's weighting actually resembles. Run your campaign on the contextual graph or you'll be optimizing a fiction.
+
+## The campaign process
+
+Treat this like outreach, minus the outreach. Four steps: pick targets, find source pages, select anchors, ship and track.
+
+### Step 1: Pick targets like a link builder picks pages
+
+You wouldn't run a backlink campaign to a random blog post. Same rule here. Good internal link targets are:
+
+1. **Money pages**: product, service, tool, and comparison pages that convert.
+2. **Strikers**: pages ranking positions 5–15 in Search Console for queries with real volume. These have proven relevance; a link push is often what moves them onto page one.
+3. **Underlinked assets**: pages with strong content but few contextual inbound links (your crawl data tells you this; anything with 0–2 in-text inbound links qualifies).
+
+Cross-reference the lists. A comparison page that converts, ranks #8, and has one inbound link is a perfect target. Cap your first campaign at 10 targets; focus beats coverage. The broader [internal linking strategy framework](/blog/internal-linking-strategy) covers this prioritization loop in detail.
+
+### Step 2: Find source pages (the "prospecting" phase)
+
+For each target, you need pages that (a) are topically related and (b) have authority to give. Three methods, cheapest first:
+
+**Google `site:` searches.** Search `site:yourdomain.com "target topic"`. For a target about email deliverability:
+
+```
+site:example.com "deliverability"
+site:example.com intext:"spam folder"
+site:example.com "email bounce"
+```
+
+Google returns your own pages that mention the topic, meaning pages with sentences that can naturally host a link. The `intext:` operator restricts matches to body text, which is exactly the placement you want. Work through the top 10–20 results per target; pages Google ranks first for the site: query are often the ones it considers most relevant, which makes them the best sources.
+
+**GSC query mining.** In Search Console, Performance → Queries, filter for a query the *target* should own, then open the Pages tab. Every *other* page impressing for that query already has topical overlap in Google's eyes, and possibly a cannibalization problem. Linking those pages to the target, with the query as a natural anchor, both consolidates relevance and points Google at your preferred page.
+
+**Automated pair scoring.** Manual prospecting is O(targets × site size) and gets skipped after week two. The automated version: crawl the site, build TF-IDF topic vectors per page, and score every page pair on topical similarity, anchor availability, source page depth, and target link need. That's LinkAgent's model: the output is a ranked queue of "this sentence on this page should link to that page," which turns prospecting from an afternoon per target into a review session per site.
+
+### Step 3: Select anchors like you'd brief a publisher
+
+In outreach you negotiate anchors; internally you just have to be disciplined:
+
+- **Use a phrase already in the sentence.** Never rewrite copy to force an anchor. If the source page is a good prospect, it already contains a sentence mentioning the target's topic; link that phrase. (LinkAgent enforces this absolutely: anchors are only ever exact phrases present in the source sentence, optionally validated by an AI pass as exact substrings.)
+- **Describe the target, not the source.** "our guide to DMARC records" beats "as we discussed previously."
+- **Vary the profile.** Across a target's inbound links, mix exact topic phrases, partials, and natural fragments; keep any single phrase under about a third of the profile. A target whose 12 inbound anchors are all identical looks exactly like what it is.
+- **One link per phrase per page.** Don't link every occurrence of a keyword. First natural mention wins.
+
+Before/after, on a source post about cold email:
+
+> Before: "Even great copy fails if your emails land in spam because your domain reputation is weak."
+>
+> After: "Even great copy fails if your emails land in spam because your **domain reputation** is weak." (anchor "domain reputation", target `/blog/domain-reputation`).
+
+No copy changes. The sentence already contained the anchor. That's the standard. For more patterns like this, see these [internal linking examples](/blog/internal-linking-examples) worth copying.
+
+### Step 4: Ship with a budget, then track
+
+Link builders track placements in a spreadsheet; do the same, with limits that prevent overbuilding:
+
+- Roughly 1 new link per 250 words of source copy, max ~8 links per source page.
+- Max ~12 new inbound links per target per campaign: returns diminish fast beyond that; spend remaining budget on the next target.
+- Skip templated sentences that repeat across pages; a link in boilerplate copy is boilerplate.
+
+Log every placement: source URL, target URL, anchor, date. Then measure like a campaign:
+
+| Metric | Where | What you're looking for |
+|---|---|---|
+| Average position (target's key queries) | GSC Performance | Movement 2–6 weeks after sources recrawled |
+| Impressions on target | GSC Performance | Rising impressions = expanding query set |
+| Indexing state | GSC URL Inspection | "Discovered, not indexed" targets getting indexed |
+| Link clicks | Your implementation | Links humans click are links that mattered |
+
+<Callout title="The math that should bother you">
+A single mid-tier placed backlink commonly runs $200–$500 in the gray market, and reputable outreach costs more in labor. A contextual internal link from one of your strongest pages (relevant page, chosen anchor, body placement) costs you a sentence you already wrote. If your team has a backlink budget but no internal linking process, you're buying imports while your domestic supply sits in a warehouse.
+</Callout>
+
+## Keeping the campaign alive
+
+The failure mode of internal link building isn't doing it badly; it's doing it once. Every new post you publish arrives with zero inbound links and needs sources found for it; every content refresh changes which sentences can host anchors. Two habits keep the graph healthy:
+
+1. **Publish-week rule:** every new page gets 3–5 contextual inbound links from existing relevant pages within a week, plus its own outbound links to pillar and siblings.
+2. **Scheduled re-crawls:** re-run the prospecting on a cadence. This is where tooling pays for itself: LinkAgent re-crawls on a schedule (monthly, weekly, or daily), automatically finds source pages for new posts, and remembers your past approve/reject decisions across crawls, so maintenance is a ten-minute review instead of a quarterly project. If you'd rather start by seeing what your current graph looks like, run your site through an [internal linking tool](/internal-linking-tool) and look at the inbound-link counts on your ten most important pages. For most sites, that number alone makes the case.
+
+The cheapest links you'll ever get are already on your payroll. Build them like they cost $300 each, and they'll perform like it.
