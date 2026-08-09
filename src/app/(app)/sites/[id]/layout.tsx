@@ -133,7 +133,13 @@ export default function SiteLayout({
           <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-6">
             <BigStat label="Pages" value={pages.length} />
             <BigStat label="In-text links" value={existingLinkCount} />
-            <BigStat label="Orphan pages" value={orphans} tone={orphans > 0 ? "warn" : undefined} />
+            <BigStat
+              label="Orphan pages"
+              value={orphans}
+              tone={orphans > 0 ? "warn" : undefined}
+              href={orphans > 0 ? `/sites/${site.id}?to=orphans` : undefined}
+              hint={orphans > 0 ? "Review the links that rescue them" : undefined}
+            />
             <BigStat label="Suggested" value={suggested} tone="accent" />
             <BigStat label="Approved" value={approved} tone="good" />
             <BigStat label="Clicks · 30 days" value={clicksTotal} tone={clicksTotal > 0 ? "good" : undefined} />
@@ -178,18 +184,43 @@ function ShareReportButton({ siteId }: { siteId: number }) {
 
 /* -------------------------------- pre-ready ------------------------------- */
 
-function BigStat({ label, value, tone }: { label: string; value: number; tone?: "accent" | "good" | "warn" }) {
+function BigStat({
+  label,
+  value,
+  tone,
+  href,
+  hint,
+}: {
+  label: string;
+  value: number;
+  tone?: "accent" | "good" | "warn";
+  href?: string;
+  hint?: string;
+}) {
   const dot =
     tone === "accent" ? "bg-accent" : tone === "good" ? "bg-good" : tone === "warn" && value > 0 ? "bg-warn" : null;
-  return (
-    <div className="card p-4">
+  const body = (
+    <>
       <div className="num text-[22px] font-semibold">{value}</div>
       <div className="mt-0.5 flex items-center gap-1.5 text-[10.5px] uppercase tracking-wider text-faint">
         {dot && <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />}
         {label}
+        {href && (
+          <svg viewBox="0 0 20 20" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M4 10h12m0 0-4-4m4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        )}
       </div>
-    </div>
+    </>
   );
+  if (href) {
+    return (
+      <Link href={href} className="card card-hover block p-4" title={hint}>
+        {body}
+      </Link>
+    );
+  }
+  return <div className="card p-4">{body}</div>;
 }
 
 function Stepper({ status }: { status: string }) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { useSiteData, type PageRow } from "../site-shared";
 
 type SortKey = "path" | "words" | "in" | "out" | "depth" | "cluster";
@@ -109,7 +110,13 @@ export default function PagesPage() {
               <td className="num px-4 py-2.5 text-muted">{p.wordCount.toLocaleString()}</td>
               <td className="px-4 py-2.5">
                 {p.isOrphan ? (
-                  <span className="chip border-warn/40 text-warn">orphan</span>
+                  <Link
+                    href={`/sites/${data.site.id}?to=orphans&q=${encodeURIComponent(p.path)}`}
+                    className="chip border-warn/40 text-warn transition-colors hover:bg-panel2"
+                    title="See the suggested links that would rescue this page"
+                  >
+                    orphan →
+                  </Link>
                 ) : (
                   <span className="num">{p.inDegree}</span>
                 )}
