@@ -45,9 +45,10 @@ export const def: LandingDef = {
             And open source compounds differently: the scoring logic improves in public, issues are argued in
             the open, and if the project ever stopped, your instance keeps running. Your{" "}
             <Link href="/internal-linking-ai-agent">internal linking agent</Link> cannot be discontinued out from
-            under you, and there is no subscription that quietly deletes your links when it lapses. Compare that
-            with any <Link href="/alternatives">closed alternative</Link>, where canceling usually means your
-            injected links vanish with your account.
+            under you. Even if you start on a hosted plan and later cancel, you can migrate to a self-hosted
+            instance and keep serving the same links, an exit that{" "}
+            <Link href="/alternatives">closed alternatives</Link> simply do not have: there, canceling means
+            your injected links vanish with your account.
           </p>
         </>
       ),
@@ -131,7 +132,7 @@ export const def: LandingDef = {
   related: [
     { label: "The internal linking AI agent", href: "/internal-linking-ai-agent" },
     { label: "Compare all alternatives", href: "/alternatives" },
-    { label: "Pricing (spoiler: free)", href: "/pricing" },
+    { label: "Hosted pricing", href: "/pricing" },
     { label: "WordPress integration", href: "/integrations/wordpress" },
   ],
 };

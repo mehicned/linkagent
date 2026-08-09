@@ -82,12 +82,12 @@ export const def: LandingDef = {
       a: (
         <>
           Yes, twice over. The <Link href="/internal-link-checker">free internal link checker</Link> scans any
-          site without an account, and the full product is free while in beta. Beyond that, the software is open
-          source; you can self-host everything at no cost, forever.
+          site without an account, and the software is open source, so you can self-host everything at no cost,
+          forever. Hosted plans start at $19 per month.
         </>
       ),
       aText:
-        "Yes. The free internal link checker scans any site without an account, the full product is free while in beta, and the software is open source so you can self-host everything at no cost.",
+        "Yes. The free internal link checker scans any site without an account, and the software is open source so you can self-host everything at no cost. Hosted plans start at $19 per month.",
     },
     {
       q: "What is the best internal linking tool for large sites?",

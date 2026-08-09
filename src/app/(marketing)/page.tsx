@@ -77,16 +77,17 @@ const HOME_FAQS = [
       "No. The embed script is about 2 KB, loads async, and wraps text already on the page, so there is no layout shift. You can also fetch the link map from the API at build time and render links server-side with zero client JavaScript.",
   },
   {
-    q: "Is Linkagent really free?",
+    q: "How much does Linkagent cost?",
     a: (
       <>
-        Yes. The hosted version is free while in beta, and the software itself is open source under AGPL-3.0, so you
-        can <Link href="/open-source-internal-linking">self-host it</Link> forever. See{" "}
-        <Link href="/pricing">pricing</Link> for details.
+        Hosted plans start at $19/month (weekly re-crawls) with Pro at $49/month for daily re-crawls across up
+        to 10 sites; see <Link href="/pricing">pricing</Link>. Two things stay free: the no-account site scan,
+        and <Link href="/open-source-internal-linking">self-hosting</Link> the open source platform under
+        AGPL-3.0, forever.
       </>
     ),
     aText:
-      "Yes. The hosted version is free while in beta, and the software is open source under AGPL-3.0, so you can self-host it forever.",
+      "Hosted plans start at $19/month, with Pro at $49/month for daily re-crawls across up to 10 sites. The no-account site scan is free, and self-hosting the open source platform under AGPL-3.0 is free forever.",
   },
   {
     q: "How do internal links help SEO?",

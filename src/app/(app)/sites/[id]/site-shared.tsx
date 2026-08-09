@@ -58,7 +58,7 @@ export interface Opp {
 }
 export interface SiteData {
   site: Site;
-  plan: "free" | "starter" | "pro";
+  plan: "starter" | "pro";
   pages: PageRow[];
   clusters: ClusterRow[];
   opportunities: Opp[];

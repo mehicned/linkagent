@@ -84,9 +84,12 @@ export function softwareApplicationSchema(): WithContext<SoftwareApplication> {
     description:
       "Open source AI internal linking software. Crawls your site, finds missing internal links with natural anchor text, and ships them with one small script.",
     offers: {
-      "@type": "Offer",
-      price: "0",
+      "@type": "AggregateOffer",
+      // Self-hosted (AGPL) is $0; hosted plans are Starter $19/mo and Pro $49/mo.
+      lowPrice: "0",
+      highPrice: "49",
       priceCurrency: "USD",
+      offerCount: 3,
     },
     license: "https://www.gnu.org/licenses/agpl-3.0.html",
     softwareHelp: { "@type": "CreativeWork", url: GITHUB_URL },

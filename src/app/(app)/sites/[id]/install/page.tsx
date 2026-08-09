@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { useSiteData } from "../site-shared";
 
-const REFRESH_OPTIONS: { hours: number; label: string; minPlan: "free" | "starter" | "pro" }[] = [
+const REFRESH_OPTIONS: { hours: number; label: string; minPlan: "starter" | "pro" }[] = [
   { hours: 24, label: "Daily", minPlan: "pro" },
   { hours: 168, label: "Weekly", minPlan: "starter" },
-  { hours: 720, label: "Monthly", minPlan: "free" },
+  { hours: 720, label: "Monthly", minPlan: "starter" },
 ];
-const PLAN_RANK = { free: 0, starter: 1, pro: 2 };
+const PLAN_RANK = { starter: 0, pro: 1 };
 
 export default function InstallPage() {
   const { data, reload } = useSiteData();
@@ -61,7 +61,7 @@ export default function InstallPage() {
           Paste this before the closing body tag on every page. It is about 2 KB, loads deferred, and injects links
           while the browser is idle. It only wraps text that is already on the page.
         </p>
-        <div className="mono relative mt-4 rounded-lg border border-line bg-ink p-4 text-[13px] text-muted break-all">
+        <div className="mono relative mt-4 rounded-lg border border-line bg-ink p-4 pr-24 text-[13px] text-muted break-all">
           {snippet}
           <button onClick={copy} className="btn btn-ghost btn-sm absolute right-2.5 top-2.5 bg-panel">
             {copied ? "Copied" : "Copy"}

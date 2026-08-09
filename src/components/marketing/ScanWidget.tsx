@@ -183,7 +183,7 @@ function ScanTeaser({ result }: { result: ScanResult }) {
             Shareable report
           </Link>
           <Link href={`/signup?scan=${result.token}`} className="btn btn-primary">
-            Get every link free
+            Get every link
           </Link>
         </div>
       </div>

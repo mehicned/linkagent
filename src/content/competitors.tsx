@@ -32,7 +32,7 @@ function baseMatrix(them: { openSource: boolean | string; platforms: string; anc
       them: them.anchors,
     },
     { feature: "Implementation", us: "Injected via 2 KB script, plugin, or API; content never rewritten", them: them.implementation },
-    { feature: "Free option", us: "Free in beta + free self-hosting + free scan", them: them.free },
+    { feature: "Free option", us: "Free no-account scan + free self-hosting (AGPL); hosted from $19/mo", them: them.free },
     {
       feature: "Works without an AI key",
       us: true,
@@ -100,13 +100,13 @@ export const competitors: CompetitorDef[] = [
         q: "Is there a free Link Whisper alternative?",
         a: (
           <>
-            Linkagent is free while in beta, the free scan requires no account, and the entire platform is open
-            source; you can self-host it at no cost indefinitely. That makes it the only genuinely free
-            full-workflow alternative rather than a limited trial.
+            Self-hosted Linkagent is: the entire platform is open source, so you can run it at no cost
+            indefinitely, which no other tool in the category offers. The no-account scan is also free, and
+            hosted plans start at $19 per month.
           </>
         ),
         aText:
-          "Linkagent is free while in beta, the free scan requires no account, and the platform is open source so you can self-host it at no cost indefinitely.",
+          "Self-hosted Linkagent is: the platform is open source, so you can run it at no cost indefinitely. The no-account scan is also free, and hosted plans start at $19 per month.",
       },
       {
         q: "Can I switch from Link Whisper without losing my links?",
@@ -264,8 +264,8 @@ export const competitors: CompetitorDef[] = [
         <p>
           If you want a polished closed SaaS and don't care about source access, evaluate both honestly: start
           by running Linkagent's <Link href="/internal-link-checker">free checker</Link> next to LinkStorm's
-          trial on the same site and compare suggestion quality directly. If self-hosting, code transparency, or
-          a genuinely free tier matter at all, Linkagent is the only one offering them.
+          trial on the same site and compare suggestion quality directly. If self-hosting or code transparency
+          matter at all, Linkagent is the only one offering them.
         </p>
       </>
     ),
@@ -275,12 +275,12 @@ export const competitors: CompetitorDef[] = [
         a: (
           <>
             Both are genuinely platform-agnostic. This is the right shortlist for Next.js, Astro, Webflow, or
-            custom stacks. The decision comes down to open source + self-hosting + free tier (Linkagent) versus
+            custom stacks. The decision comes down to open source + self-hosting (Linkagent) versus
             a closed SaaS feature set (LinkStorm).
           </>
         ),
         aText:
-          "Both are genuinely platform-agnostic. The decision comes down to open source, self-hosting, and a free tier (Linkagent) versus a closed SaaS feature set (LinkStorm).",
+          "Both are genuinely platform-agnostic. The decision comes down to open source and self-hosting (Linkagent) versus a closed SaaS feature set (LinkStorm).",
       },
       {
         q: "Does Linkagent find broken internal links like LinkStorm?",
@@ -339,8 +339,8 @@ export const competitors: CompetitorDef[] = [
           Linkagent automates the layer Internal Link Juicer leaves manual: it discovers which pages relate by
           modeling your actual content, picks varied anchors from sentences you already wrote, and applies
           budgets so the output stays editorial. The trade is that ILJ's core is free forever inside WordPress,
-          while Linkagent is free in beta, free to{" "}
-          <Link href="/open-source-internal-linking">self-host</Link>, and works far beyond WordPress. If you're
+          while Linkagent's hosted plans start at $19 per month, it is free to{" "}
+          <Link href="/open-source-internal-linking">self-host</Link>, and it works far beyond WordPress. If you're
           currently maintaining keyword dictionaries, an afternoon with the{" "}
           <Link href="/internal-linking-tool">crawl-based approach</Link> will tell you whether the manual work
           was ever necessary.

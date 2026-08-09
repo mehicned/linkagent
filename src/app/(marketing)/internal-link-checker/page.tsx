@@ -19,12 +19,12 @@ const FAQS = [
     a: (
       <>
         Yes: no account, no email, no trial clock. Paste a URL and get results in about 20 seconds. The free
-        scan samples your first pages; creating a free account unlocks the full-site crawl and the complete
+        scan samples your first pages; a hosted plan unlocks the full-site crawl and the complete
         opportunity list.
       </>
     ),
     aText:
-      "Yes. No account, no email, no trial clock. Paste a URL and get results in about 20 seconds. The free scan samples your first pages; a free account unlocks the full-site crawl.",
+      "Yes. No account, no email, no trial clock. Paste a URL and get results in about 20 seconds. The free scan samples your first pages; a hosted plan unlocks the full-site crawl.",
   },
   {
     q: "What does the checker actually analyze?",
@@ -126,7 +126,7 @@ export default function InternalLinkChecker() {
       <Faq items={FAQS} />
       <CtaBand
         heading="Fix what the checker finds"
-        sub="Create a free account, crawl your whole site, and ship the missing links with one script."
+        sub="Crawl your whole site and ship the missing links with one script. Hosted plans start at $19/month."
       />
     </div>
   );
