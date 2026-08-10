@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useSiteData, type Patch, type PageRow } from "../site-shared";
+import { useSiteData, type Patch, type PageRow, type Site } from "../site-shared";
 
 // The content edits queue: AI-suggested sentences for page pairs where no
 // natural anchor exists in the source copy. Each edit shows exactly where
@@ -131,7 +131,7 @@ export default function EditsPage() {
       ) : (
         <div className="space-y-3">
           {filtered.map((p) => (
-            <PatchCard key={p.id} patch={p} pageById={pageById} onAction={patchApi} />
+            <PatchCard key={p.id} patch={p} site={site} pageById={pageById} onAction={patchApi} />
           ))}
         </div>
       )}
@@ -141,10 +141,12 @@ export default function EditsPage() {
 
 function PatchCard({
   patch,
+  site,
   pageById,
   onAction,
 }: {
   patch: Patch;
+  site: Site;
   pageById: Map<number, PageRow>;
   onAction: (id: number, body: object) => Promise<Response>;
 }) {
@@ -208,6 +210,17 @@ function PatchCard({
           </span>
         </div>
         <div className="flex items-center gap-2">
+          {patch.status === "approved" && site.contentPatches === 1 && (
+            <a
+              href={`${site.url}${from?.path ?? ""}#la=${encodeURIComponent(patch.anchor)}:~:text=${encodeURIComponent(patch.anchor)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost btn-sm"
+              title="Open the page and jump to this inserted sentence"
+            >
+              View live
+            </a>
+          )}
           <button onClick={copyHtml} className="btn btn-ghost btn-sm" title="Copy the sentence as HTML to paste into your CMS">
             {copied ? "Copied" : "Copy HTML"}
           </button>
