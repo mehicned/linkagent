@@ -27,8 +27,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body className="min-h-screen">{children}</body>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
+      <body className="min-h-screen">
+        {/* Applies the stored theme before first paint; dark is the default. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("la-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`,
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

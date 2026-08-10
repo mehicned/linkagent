@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { HeaderAuth } from "@/components/HeaderAuth";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Footer } from "@/components/marketing/Footer";
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
@@ -35,6 +36,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
               </svg>
               GitHub
             </a>
+            <ThemeToggle />
             <HeaderAuth />
           </nav>
         </div>

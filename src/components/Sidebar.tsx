@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Logo } from "@/components/Logo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { SITE_SUBNAV } from "@/components/siteNav";
 import { useSession, signOut } from "@/lib/auth-client";
 
@@ -139,6 +140,7 @@ export function Sidebar() {
       <div className="border-t border-line p-3">
         <div className="flex items-center justify-between gap-2 px-1">
           <span className="truncate text-xs text-faint">{session?.user.email}</span>
+          <ThemeToggle className="shrink-0" />
           <button
             onClick={async () => {
               await signOut();
