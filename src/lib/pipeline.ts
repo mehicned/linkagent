@@ -1,8 +1,9 @@
 import { eq } from "drizzle-orm";
-import { db, sites, pages, existingLinks, clusters, opportunities } from "./db";
+import { db, sites, pages, existingLinks, clusters, opportunities, contentPatches } from "./db";
 import { crawlSite, makeExclusionCheck, type SiteSection } from "./crawler";
 import { analyzePages, graphStats } from "./analyze";
 import { findOpportunities } from "./opportunities";
+import { findPatchGaps, generatePatches } from "./patches";
 import { refineWithAI, clusterWithAI } from "./ai";
 import { normalizePhrase } from "./text";
 
@@ -59,6 +60,17 @@ export async function runPipeline(siteId: number): Promise<void> {
       const fromPath = oldPathById.get(o.fromPageId);
       const toPath = oldPathById.get(o.toPageId);
       if (fromPath && toPath) decisions.set(`${fromPath}>${toPath}`, o.status);
+    }
+
+    // Content patches carry their exact text across re-crawls: an approved
+    // sentence must never be silently regenerated. Keyed by from>to path.
+    const oldPatches = await db.select().from(contentPatches).where(eq(contentPatches.siteId, siteId));
+    const keptPatches = new Map<string, (typeof oldPatches)[number]>();
+    for (const p of oldPatches) {
+      if (p.status === "suggested") continue; // regenerated fresh each crawl
+      const fromPath = oldPathById.get(p.fromPageId);
+      const toPath = oldPathById.get(p.toPageId);
+      if (fromPath && toPath) keptPatches.set(`${fromPath}>${toPath}`, p);
     }
 
     // Everything is computed in memory BEFORE any old data is deleted, so
@@ -150,12 +162,36 @@ export async function runPipeline(siteId: number): Promise<void> {
     );
     const refined = await refineWithAI(raw, crawled);
 
+    // Content patches: for high-value pairs where no anchor phrase exists,
+    // the opportunity engine stays silent. Detect those gaps and have the
+    // model write one connecting sentence each, pinned after an exact
+    // existing sentence. Pairs with a carried-over decision are skipped.
+    const coveredPairs = new Set<string>(refined.map((o) => `${o.fromIndex}>${o.toIndex}`));
+    const pathToIndex = new Map(crawled.map((p, i) => [p.path, i]));
+    for (const key of keptPatches.keys()) {
+      const [fromPath, toPath] = key.split(">");
+      const fi = pathToIndex.get(fromPath);
+      const ti = pathToIndex.get(toPath);
+      if (fi !== undefined && ti !== undefined) coveredPairs.add(`${fi}>${ti}`);
+    }
+    const gaps = findPatchGaps(
+      crawled,
+      analysis.vectors,
+      stats.inDegree,
+      stats.isOrphan,
+      clusterOfPage,
+      edgeSet,
+      coveredPairs,
+    );
+    const patchCandidates = await generatePatches(gaps, crawled);
+
     // The swap: everything above is computed, so live maps only blink for
     // the few seconds these deletes and inserts take.
     await db.delete(pages).where(eq(pages.siteId, siteId));
     await db.delete(existingLinks).where(eq(existingLinks.siteId, siteId));
     await db.delete(clusters).where(eq(clusters.siteId, siteId));
     await db.delete(opportunities).where(eq(opportunities.siteId, siteId));
+    await db.delete(contentPatches).where(eq(contentPatches.siteId, siteId));
 
     // Insert clusters first to get their DB ids.
     const clusterDbIds: number[] = [];
@@ -230,6 +266,53 @@ export async function runPipeline(siteId: number): Promise<void> {
     });
     for (let start = 0; start < oppRows.length; start += 100) {
       await db.insert(opportunities).values(oppRows.slice(start, start + 100));
+    }
+
+    // Patch rows: carried-over decided patches first (verbatim text, with a
+    // stale flag when their context sentence vanished from the new crawl),
+    // then fresh suggestions from this crawl.
+    const patchRows: (typeof contentPatches.$inferInsert)[] = [];
+    for (const [key, p] of keptPatches) {
+      const [fromPath, toPath] = key.split(">");
+      const fi = pathToIndex.get(fromPath);
+      const ti = pathToIndex.get(toPath);
+      if (fi === undefined || ti === undefined) continue; // page gone, patch goes too
+      const contextStillExists = crawled[fi].text.includes(p.contextSentence);
+      const status =
+        p.status === "approved" && !contextStillExists
+          ? "stale"
+          : p.status === "stale" && contextStillExists
+            ? "approved" // the context came back (edit reverted); reactivate
+            : p.status;
+      patchRows.push({
+        siteId,
+        fromPageId: pageDbIds[fi],
+        toPageId: pageDbIds[ti],
+        contextSentence: p.contextSentence,
+        newSentence: p.newSentence,
+        anchor: p.anchor,
+        score: p.score,
+        reason: p.reason,
+        status,
+        createdAt: p.createdAt,
+      });
+    }
+    for (const c of patchCandidates) {
+      patchRows.push({
+        siteId,
+        fromPageId: pageDbIds[c.fromIndex],
+        toPageId: pageDbIds[c.toIndex],
+        contextSentence: c.contextSentence,
+        newSentence: c.newSentence,
+        anchor: c.anchor,
+        score: c.score,
+        reason: c.reason,
+        status: "suggested",
+        createdAt: now,
+      });
+    }
+    for (let start = 0; start < patchRows.length; start += 100) {
+      await db.insert(contentPatches).values(patchRows.slice(start, start + 100));
     }
 
     await db

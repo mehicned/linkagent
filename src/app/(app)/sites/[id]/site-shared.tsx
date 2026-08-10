@@ -19,6 +19,7 @@ export interface Site {
   autoRefresh: number;
   refreshHours: number;
   maxLinksPerPage: number;
+  contentPatches: number;
   lastCrawlAt: number | null;
 }
 export interface Section {
@@ -56,12 +57,24 @@ export interface Opp {
   status: string;
   clicks: number;
 }
+export interface Patch {
+  id: number;
+  fromPageId: number;
+  toPageId: number;
+  contextSentence: string;
+  newSentence: string;
+  anchor: string;
+  score: number;
+  reason: string;
+  status: string; // suggested | approved | rejected | stale
+}
 export interface SiteData {
   site: Site;
   plan: "starter" | "pro";
   pages: PageRow[];
   clusters: ClusterRow[];
   opportunities: Opp[];
+  patches: Patch[];
   existingLinkCount: number;
   clicksTotal: number;
 }

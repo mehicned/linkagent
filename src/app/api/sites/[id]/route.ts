@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { eq, asc, and, gte } from "drizzle-orm";
-import { db, sites, pages, clusters, opportunities, existingLinks, linkClicks } from "@/lib/db";
+import { db, sites, pages, clusters, opportunities, existingLinks, linkClicks, contentPatches } from "@/lib/db";
 import { requireUser, claimUnownedSites, userOwnsSite } from "@/lib/session";
 import { getUserPlan, allowedRefreshHours } from "@/lib/plans";
 
@@ -38,6 +38,7 @@ export async function GET(_req: NextRequest, ctx: { params: Promise<{ id: string
 
   const siteClusters = await db.select().from(clusters).where(eq(clusters.siteId, siteId));
   const opps = await db.select().from(opportunities).where(eq(opportunities.siteId, siteId));
+  const patches = await db.select().from(contentPatches).where(eq(contentPatches.siteId, siteId));
   const linkRows = await db
     .select({ id: existingLinks.id })
     .from(existingLinks)
@@ -69,6 +70,7 @@ export async function GET(_req: NextRequest, ctx: { params: Promise<{ id: string
         ...o,
         clicks: clicksByPair.get(`${pathById.get(o.fromPageId)}>${pathById.get(o.toPageId)}`) ?? 0,
       })),
+    patches: patches.sort((a, b) => b.score - a.score),
     existingLinkCount: linkRows.length,
     clicksTotal,
   });
@@ -90,6 +92,9 @@ export async function PATCH(req: NextRequest, ctx: { params: Promise<{ id: strin
   if (body?.mode === "approved" || body?.mode === "auto") updates.mode = body.mode;
   if (typeof body?.name === "string" && body.name.trim()) updates.name = body.name.trim();
   if (typeof body?.autoRefresh === "boolean") updates.autoRefresh = body.autoRefresh ? 1 : 0;
+  if (typeof body?.contentPatches === "boolean") {
+    (updates as Record<string, unknown>).contentPatches = body.contentPatches ? 1 : 0;
+  }
   if (allowedRefreshHours(getUserPlan(user.id)).includes(body?.refreshHours)) {
     updates.refreshHours = body.refreshHours;
   }
@@ -112,6 +117,7 @@ export async function DELETE(_req: NextRequest, ctx: { params: Promise<{ id: str
   const siteId = Number(id);
   if (!(await authorize(siteId))) return NextResponse.json({ error: "Not found" }, { status: 404 });
   await db.delete(opportunities).where(eq(opportunities.siteId, siteId));
+  await db.delete(contentPatches).where(eq(contentPatches.siteId, siteId));
   await db.delete(existingLinks).where(eq(existingLinks.siteId, siteId));
   await db.delete(clusters).where(eq(clusters.siteId, siteId));
   await db.delete(pages).where(eq(pages.siteId, siteId));

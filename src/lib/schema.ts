@@ -29,6 +29,10 @@ export const sites = pgTable("sites", {
   // Google Search Console property serving this site's data, like
   // "sc-domain:example.com" or "https://www.example.com/".
   gscProperty: text("gsc_property"),
+  // Opt-in: deliver approved content patches (new sentences) through the
+  // embed script. Patches are always generated and reviewable; this only
+  // gates script delivery.
+  contentPatches: integer("content_patches").notNull().default(0),
   createdAt: bigint("created_at", { mode: "number" }).notNull(),
 });
 
@@ -106,6 +110,32 @@ export const opportunities = pgTable(
   (t) => [index("opps_site_idx").on(t.siteId), index("opps_status_idx").on(t.siteId, t.status)],
 );
 
+// Content patches: AI-suggested new sentences for high-value page pairs
+// where no natural anchor exists in the source copy. Unlike opportunities
+// (which wrap existing text), a patch ADDS one sentence, pinned to the
+// exact existing sentence it is inserted after. Every patch is
+// human-approved before it can ship anywhere, even in auto mode.
+export const contentPatches = pgTable(
+  "content_patches",
+  {
+    id: serial("id").primaryKey(),
+    siteId: integer("site_id").notNull(),
+    fromPageId: integer("from_page_id").notNull(),
+    toPageId: integer("to_page_id").notNull(),
+    // The exact existing sentence the new one is inserted after. If a
+    // re-crawl no longer finds it, the patch is flagged stale, never guessed.
+    contextSentence: text("context_sentence").notNull(),
+    // The suggested new sentence. Must contain `anchor` verbatim.
+    newSentence: text("new_sentence").notNull(),
+    anchor: text("anchor").notNull(),
+    score: doublePrecision("score").notNull().default(0),
+    reason: text("reason").notNull().default(""),
+    status: text("status").notNull().default("suggested"), // suggested | approved | rejected | stale
+    createdAt: bigint("created_at", { mode: "number" }).notNull(),
+  },
+  (t) => [index("patches_site_idx").on(t.siteId), index("patches_status_idx").on(t.siteId, t.status)],
+);
+
 // Anonymous teaser scans from the landing page. Claimed into a real site
 // after signup.
 export const freeScans = pgTable("free_scans", {
@@ -146,3 +176,4 @@ export const linkClicks = pgTable(
 export type Site = typeof sites.$inferSelect;
 export type Page = typeof pages.$inferSelect;
 export type Opportunity = typeof opportunities.$inferSelect;
+export type ContentPatch = typeof contentPatches.$inferSelect;

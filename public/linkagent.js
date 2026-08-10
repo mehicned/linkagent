@@ -1,4 +1,4 @@
-/*! Linkagent embed v1 | MIT (this script only; the platform is AGPL-3.0) | injects approved internal links by wrapping existing text, never rewriting content */
+/*! Linkagent embed v2 | MIT (this script only; the platform is AGPL-3.0) | injects approved internal links by wrapping existing text; optionally inserts human-approved content patches, each pinned to an exact existing sentence */
 (function () {
   "use strict";
   var doc = document;
@@ -90,6 +90,66 @@
     }
   }
 
+  // Content patches: insert one approved sentence directly after the exact
+  // existing sentence it was pinned to. If that sentence changed since
+  // approval, the patch silently skips; it never guesses a new location.
+  function placePatch(root, patch) {
+    // Match on the tail of the context sentence: long enough to be unique,
+    // short enough to sit inside one text node in normal prose.
+    var tail = patch.c.slice(-80).replace(/\s+/g, " ").toLowerCase();
+    if (tail.length < 20) return false;
+    var walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      var text = node.nodeValue;
+      if (!text || text.length < tail.length) continue;
+      var at = text.replace(/\s+/g, " ").toLowerCase().indexOf(tail);
+      if (at < 0) continue;
+      if (blocked(node.parentNode)) continue;
+      // Map the normalized match end back onto the raw text: walk the raw
+      // string counting characters, treating whitespace runs as one space.
+      var rawEnd = 0, normCount = 0, want = at + tail.length;
+      while (rawEnd < text.length && normCount < want) {
+        if (/\s/.test(text.charAt(rawEnd))) {
+          while (rawEnd + 1 < text.length && /\s/.test(text.charAt(rawEnd + 1))) rawEnd++;
+        }
+        normCount++;
+        rawEnd++;
+      }
+      var after = node.splitText(rawEnd);
+      var span = doc.createElement("span");
+      span.setAttribute("data-la-patch", "");
+      var idx = patch.s.toLowerCase().indexOf(patch.t.toLowerCase());
+      if (idx < 0) return false;
+      span.appendChild(doc.createTextNode(" " + patch.s.slice(0, idx)));
+      var a = doc.createElement("a");
+      a.href = patch.h;
+      if (patch.ti) a.title = patch.ti;
+      a.setAttribute("data-la", "");
+      a.appendChild(doc.createTextNode(patch.s.slice(idx, idx + patch.t.length)));
+      span.appendChild(a);
+      span.appendChild(doc.createTextNode(patch.s.slice(idx + patch.t.length)));
+      after.parentNode.insertBefore(span, after);
+      return true;
+    }
+    return false;
+  }
+
+  function injectPatches(patches) {
+    if (!patches || !patches.length) return;
+    var here = pathOf(location.pathname);
+    var root = doc.querySelector("main,article,[role=main]") || doc.body;
+    var done = 0;
+    for (var i = 0; i < patches.length && done < 3; i++) {
+      var p = patches[i];
+      if (!p || !p.c || !p.s || !p.t || !p.h) continue;
+      var target = pathOf(p.h);
+      if (!target || target === here) continue;
+      if (alreadyLinked(root, target)) continue;
+      if (placePatch(root, p)) done++;
+    }
+  }
+
   function whenIdle(fn) {
     if ("requestIdleCallback" in window) requestIdleCallback(fn, { timeout: 2000 });
     else setTimeout(fn, 32);
@@ -140,6 +200,7 @@
       .then(function (data) {
         whenIdle(function () {
           if (data && data.rules && data.rules.length) inject(data.rules);
+          if (data && data.patches && data.patches.length) injectPatches(data.patches);
           highlightFromHash();
         });
       })

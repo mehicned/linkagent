@@ -21,6 +21,19 @@ export const SITE_SUBNAV: SiteNavItem[] = [
     ),
   },
   {
+    slug: "edits",
+    label: "Content edits",
+    icon: (
+      <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6">
+        <path
+          d="m13.5 3.5 3 3L7 16l-3.8.8L4 13l9.5-9.5Zm-2 2 3 3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
+  },
+  {
     slug: "pages",
     label: "Pages",
     icon: (

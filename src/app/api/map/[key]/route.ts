@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { and, eq, inArray } from "drizzle-orm";
-import { db, sites, pages, opportunities } from "@/lib/db";
+import { db, sites, pages, opportunities, contentPatches } from "@/lib/db";
 import { normalizePath, stripWww } from "@/lib/extract";
 
 const CORS = {
@@ -73,12 +73,43 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ key: string
   const strip = (rules: Rule[]) =>
     rules.slice(0, Math.max(1, site.maxLinksPerPage)).map(({ t, h, ti }) => ({ t, h, ti }));
 
+  // Content patches ship only when the site opted in, and only approved
+  // ones: unlike links, patches never auto-publish, even in auto mode.
+  type PatchRule = { c: string; s: string; t: string; h: string; ti?: string };
+  const patchesByPath = new Map<string, PatchRule[]>();
+  if (site.contentPatches) {
+    const patchRows = await db
+      .select()
+      .from(contentPatches)
+      .where(and(eq(contentPatches.siteId, site.id), eq(contentPatches.status, "approved")));
+    for (const p of patchRows) {
+      const from = pageById.get(p.fromPageId);
+      const to = pageById.get(p.toPageId);
+      if (!from || !to || from.path === to.path) continue;
+      const rule: PatchRule = {
+        c: p.contextSentence,
+        s: p.newSentence,
+        t: p.anchor,
+        h: to.path,
+        ti: to.title || undefined,
+      };
+      if (!patchesByPath.has(from.path)) patchesByPath.set(from.path, []);
+      patchesByPath.get(from.path)!.push(rule);
+    }
+  }
+
   if (requestedPath !== null) {
-    const rules = byPath.get(normalizePath(requestedPath)) ?? [];
-    return NextResponse.json({ v: 1, rules: strip(rules) }, { headers: CORS });
+    const path = normalizePath(requestedPath);
+    const rules = byPath.get(path) ?? [];
+    return NextResponse.json(
+      { v: 1, rules: strip(rules), patches: patchesByPath.get(path) ?? [] },
+      { headers: CORS },
+    );
   }
 
   const full: Record<string, { t: string; h: string; ti?: string }[]> = {};
   for (const [path, rules] of byPath) full[path] = strip(rules);
-  return NextResponse.json({ v: 1, map: full }, { headers: CORS });
+  const fullPatches: Record<string, PatchRule[]> = {};
+  for (const [path, rules] of patchesByPath) fullPatches[path] = rules;
+  return NextResponse.json({ v: 1, map: full, patches: fullPatches }, { headers: CORS });
 }
