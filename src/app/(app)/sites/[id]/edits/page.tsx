@@ -15,6 +15,7 @@ export default function EditsPage() {
 
   const [filter, setFilter] = useState<"all" | "suggested" | "approved" | "rejected" | "stale">("all");
   const [savingOptIn, setSavingOptIn] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   const STATUS_ORDER: Record<string, number> = { suggested: 0, stale: 1, approved: 2, rejected: 3 };
   const filtered = useMemo(
@@ -42,6 +43,22 @@ export default function EditsPage() {
     });
     reload();
     return res;
+  }
+
+  async function approveAllSuggested() {
+    setBusy(true);
+    const ids = filtered.filter((p) => p.status === "suggested").map((p) => p.id);
+    await Promise.all(
+      ids.map((patchId) =>
+        fetch(`/api/patches/${patchId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: "approved" }),
+        }),
+      ),
+    );
+    setBusy(false);
+    reload();
   }
 
   async function toggleDelivery() {
@@ -75,27 +92,34 @@ export default function EditsPage() {
         </button>
       </div>
 
-      <div className="mb-5 flex flex-wrap gap-1.5">
-        {(
-          [
-            ["all", "bg-body", ""],
-            ["suggested", "bg-accent", "text-accent"],
-            ["approved", "bg-good", "text-good"],
-            ["rejected", "bg-bad", "text-bad"],
-            ["stale", "bg-warn", "text-warn"],
-          ] as const
-        ).map(([f, dot, activeText]) => (
-          <button
-            key={f}
-            onClick={() => setFilter(f)}
-            className={`chip capitalize transition-colors ${
-              filter === f ? `border-line2 bg-panel2 ${activeText || "text-body"}` : "hover:border-line2 hover:text-body"
-            }`}
-          >
-            <span className={`h-1.5 w-1.5 rounded-full ${dot} ${counts[f] === 0 ? "opacity-30" : ""}`} />
-            {f} · <span className="num">{counts[f]}</span>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-1.5">
+          {(
+            [
+              ["all", "bg-body", ""],
+              ["suggested", "bg-accent", "text-accent"],
+              ["approved", "bg-good", "text-good"],
+              ["rejected", "bg-bad", "text-bad"],
+              ["stale", "bg-warn", "text-warn"],
+            ] as const
+          ).map(([f, dot, activeText]) => (
+            <button
+              key={f}
+              onClick={() => setFilter(f)}
+              className={`chip capitalize transition-colors ${
+                filter === f ? `border-line2 bg-panel2 ${activeText || "text-body"}` : "hover:border-line2 hover:text-body"
+              }`}
+            >
+              <span className={`h-1.5 w-1.5 rounded-full ${dot} ${counts[f] === 0 ? "opacity-30" : ""}`} />
+              {f} · <span className="num">{counts[f]}</span>
+            </button>
+          ))}
+        </div>
+        {(filter === "all" || filter === "suggested") && counts.suggested > 0 && (
+          <button onClick={approveAllSuggested} disabled={busy} className="btn btn-primary btn-sm">
+            Approve all suggested · {counts.suggested}
           </button>
-        ))}
+        )}
       </div>
 
       {filtered.length === 0 ? (
