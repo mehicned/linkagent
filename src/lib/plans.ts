@@ -1,14 +1,16 @@
 // Plan limits. There is no free hosted plan: hosted pricing is Starter
-// $19/mo (weekly re-crawls, 1 site) and Pro $49/mo (daily re-crawls, up to
-// 10 sites). Self-hosting is free under AGPL and ungated. Stripe is not
-// wired up yet, so hosted accounts run as early-access Starter until
-// checkout ships; the gates and UI are plan-aware so billing can slot in.
+// $49/mo (weekly re-crawls, 1 site), Pro $99/mo (daily re-crawls, 5 sites),
+// and Agency $249/mo (daily re-crawls, 25 sites, larger crawls).
+// Self-hosting is free under AGPL and ungated. Stripe is not wired up yet,
+// so hosted accounts run as early-access Starter until checkout ships; the
+// gates and UI are plan-aware so billing can slot in.
 
-export type Plan = "starter" | "pro";
+export type Plan = "starter" | "pro" | "agency";
 
 export const PLAN_PRICING: Record<Plan, { monthlyUsd: number; label: string }> = {
-  starter: { monthlyUsd: 19, label: "Starter" },
-  pro: { monthlyUsd: 49, label: "Pro" },
+  starter: { monthlyUsd: 49, label: "Starter" },
+  pro: { monthlyUsd: 99, label: "Pro" },
+  agency: { monthlyUsd: 249, label: "Agency" },
 };
 
 export const REFRESH_OPTIONS: { hours: number; label: string; minPlan: Plan }[] = [
@@ -17,7 +19,7 @@ export const REFRESH_OPTIONS: { hours: number; label: string; minPlan: Plan }[] 
   { hours: 720, label: "Monthly", minPlan: "starter" },
 ];
 
-const PLAN_RANK: Record<Plan, number> = { starter: 0, pro: 1 };
+const PLAN_RANK: Record<Plan, number> = { starter: 0, pro: 1, agency: 2 };
 
 export function getUserPlan(_userId: string | null): Plan {
   // Early access until billing ships: everyone gets Starter behavior.

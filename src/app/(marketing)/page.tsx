@@ -80,14 +80,14 @@ const HOME_FAQS = [
     q: "How much does Linkagent cost?",
     a: (
       <>
-        Hosted plans start at $19/month (weekly re-crawls) with Pro at $49/month for daily re-crawls across up
-        to 10 sites; see <Link href="/pricing">pricing</Link>. Two things stay free: the no-account site scan,
-        and <Link href="/open-source-internal-linking">self-hosting</Link> the open source platform under
+        Hosted plans start at $49/month, with Pro at $99/month for daily re-crawls across 5 sites and Agency at
+        $249/month for 25; see <Link href="/pricing">pricing</Link>. Two things stay free: the no-account site
+        scan, and <Link href="/open-source-internal-linking">self-hosting</Link> the open source platform under
         AGPL-3.0, forever.
       </>
     ),
     aText:
-      "Hosted plans start at $19/month, with Pro at $49/month for daily re-crawls across up to 10 sites. The no-account site scan is free, and self-hosting the open source platform under AGPL-3.0 is free forever.",
+      "Hosted plans start at $49/month, with Pro at $99/month for daily re-crawls across 5 sites and Agency at $249/month for 25. The no-account site scan is free, and self-hosting the open source platform under AGPL-3.0 is free forever.",
   },
   {
     q: "How do internal links help SEO?",

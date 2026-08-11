@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { useSiteData } from "../site-shared";
 
-const REFRESH_OPTIONS: { hours: number; label: string; minPlan: "starter" | "pro" }[] = [
+const REFRESH_OPTIONS: { hours: number; label: string; minPlan: "starter" | "pro" | "agency" }[] = [
   { hours: 24, label: "Daily", minPlan: "pro" },
   { hours: 168, label: "Weekly", minPlan: "starter" },
   { hours: 720, label: "Monthly", minPlan: "starter" },
 ];
-const PLAN_RANK = { starter: 0, pro: 1 };
+const PLAN_RANK = { starter: 0, pro: 1, agency: 2 };
 
 export default function InstallPage() {
   const { data, reload } = useSiteData();

@@ -70,7 +70,7 @@ export interface Patch {
 }
 export interface SiteData {
   site: Site;
-  plan: "starter" | "pro";
+  plan: "starter" | "pro" | "agency";
   pages: PageRow[];
   clusters: ClusterRow[];
   opportunities: Opp[];

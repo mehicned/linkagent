@@ -6,25 +6,25 @@ import { Faq } from "@/components/marketing/Faq";
 import { CtaBand } from "@/components/marketing/CtaBand";
 
 export const metadata = pageMetadata({
-  title: "Pricing: Hosted from $19/mo, Self-Hosted Free",
+  title: "Pricing: Hosted from $49/mo, Self-Hosted Free",
   description:
-    "Linkagent pricing: hosted plans from $19/month for weekly crawls, $49/month for daily crawls across up to 10 sites. Self-hosting is free forever under AGPL-3.0.",
+    "Linkagent pricing: Starter $49/mo, Pro $99/mo for daily crawls across 5 sites, Agency $249/mo for 25 sites. Self-hosting is free forever under AGPL-3.0.",
   path: "/pricing",
 });
 
 const TIERS = [
   {
     name: "Starter",
-    price: "$19",
+    price: "$49",
     period: "/month",
-    cadence: "Weekly re-crawls · 1 site",
+    cadence: "1 site · weekly re-crawls",
     blurb: "The full agent for one site: crawl, score, review, ship, and keep it linked as you publish.",
     features: [
-      "Full-site crawls and topic modeling",
+      "Full-site crawls up to 200 pages",
       "Scored link opportunities with natural anchors",
+      "AI link review and content edit suggestions",
       "Approve/reject review queue with memory",
       "2 KB embed script + WordPress plugin + API",
-      "AI link review included",
       "Google Search Console performance tracking",
     ],
     cta: { label: "Get started", href: "/signup" },
@@ -32,33 +32,33 @@ const TIERS = [
   },
   {
     name: "Pro",
-    price: "$49",
+    price: "$99",
     period: "/month",
-    cadence: "Daily re-crawls · up to 10 sites",
-    blurb: "For publishers and agencies where content moves daily and more than one site needs the loop.",
+    cadence: "5 sites · daily re-crawls",
+    blurb: "For publishers where content moves daily: new posts get linked within a day, across a small portfolio.",
     features: [
       "Everything in Starter",
       "Daily scheduled re-crawls",
-      "Up to 10 sites in one dashboard",
-      "New posts linked within a day of publishing",
+      "Up to 5 sites in one dashboard",
+      "Crawls up to 1,000 pages per site",
     ],
     cta: { label: "Get started", href: "/signup" },
     highlight: true,
     badge: "Best for growing sites",
   },
   {
-    name: "Self-hosted",
-    price: "$0",
-    period: "forever",
-    cadence: "Your servers · your cron schedule",
-    blurb: "The entire platform, on your infrastructure, under AGPL-3.0. Same code as hosted.",
+    name: "Agency",
+    price: "$249",
+    period: "/month",
+    cadence: "25 sites · daily re-crawls",
+    blurb: "Run the loop across a client roster, with shareable reports for every site you manage.",
     features: [
-      "Every feature, no plan gates",
-      "Your Postgres, your servers, your data",
-      "Bring your own Claude key, or none",
-      "Community support via GitHub",
+      "Everything in Pro",
+      "Up to 25 sites in one dashboard",
+      "Crawls up to 5,000 pages per site",
+      "Shareable client-facing reports",
     ],
-    cta: { label: "View on GitHub", href: "https://github.com/mehicned/linkagent", external: true },
+    cta: { label: "Get started", href: "/signup" },
     highlight: false,
   },
 ];
@@ -116,17 +116,32 @@ const FAQS = [
       "Because the software is open source and the hosted fee pays for infrastructure and operations, not the code. Run those yourself and you owe us nothing.",
   },
   {
-    q: "Do both plans include the AI review?",
+    q: "Do all plans include the AI review and content edits?",
     a: (
       <>
-        Yes. Every hosted plan includes the full engine: crawling, topic modeling, scoring, and the AI anchor
-        review. Plans differ on re-crawl frequency and site count, not on intelligence.
+        Yes. Every hosted plan includes the full engine: crawling, topic modeling, scoring, the AI anchor
+        review, and AI-suggested content edits. Plans differ on site count, crawl size, and re-crawl frequency,
+        not on intelligence.
       </>
     ),
     aText:
-      "Yes. Every hosted plan includes the full engine: crawling, topic modeling, scoring, and the AI anchor review. Plans differ on re-crawl frequency and site count, not on intelligence.",
+      "Yes. Every hosted plan includes the full engine: crawling, topic modeling, scoring, the AI anchor review, and AI-suggested content edits. Plans differ on site count, crawl size, and re-crawl frequency, not on intelligence.",
   },
 ];
+
+function Check({ className = "text-accent" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      className={`mt-1 h-3 w-3 shrink-0 ${className}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+    >
+      <path d="M2.5 6.5 5 9l4.5-5.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export default function PricingPage() {
   return (
@@ -139,7 +154,7 @@ export default function PricingPage() {
             Simple pricing. <span className="text-accent">Open source forever.</span>
           </>
         }
-        sub="Hosted plans from $19/month. Prefer your own servers? Self-hosting is free under AGPL-3.0, no strings."
+        sub="Three hosted plans that pay for the infrastructure. Prefer your own servers? Self-hosting is free under AGPL-3.0, no strings."
       />
 
       <div className="grid gap-4 md:grid-cols-3">
@@ -161,40 +176,56 @@ export default function PricingPage() {
             <ul className="mt-4 space-y-2.5">
               {tier.features.map((feature) => (
                 <li key={feature} className="flex items-start gap-2.5 text-sm text-muted">
-                  <svg
-                    viewBox="0 0 12 12"
-                    className="mt-1 h-3 w-3 shrink-0 text-accent"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
-                    <path d="M2.5 6.5 5 9l4.5-5.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                  <Check />
                   {feature}
                 </li>
               ))}
             </ul>
             <div className="mt-auto pt-6">
-              {tier.cta.external ? (
-                <a
-                  href={tier.cta.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`btn w-full justify-center ${tier.highlight ? "btn-primary" : "btn-ghost"}`}
-                >
-                  {tier.cta.label}
-                </a>
-              ) : (
-                <Link
-                  href={tier.cta.href}
-                  className={`btn w-full justify-center ${tier.highlight ? "btn-primary" : "btn-ghost"}`}
-                >
-                  {tier.cta.label}
-                </Link>
-              )}
+              <Link
+                href={tier.cta.href}
+                className={`btn w-full justify-center ${tier.highlight ? "btn-primary" : "btn-ghost"}`}
+              >
+                {tier.cta.label}
+              </Link>
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Self-hosted: full-width band in reversed colors, the open source
+          statement underneath the commercial tiers. */}
+      <div className="mt-4 rounded-xl bg-accent p-6 text-ink md:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-6">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-3">
+              <h2 className="text-[17px] font-semibold">Self-hosted</h2>
+              <span className="rounded-full border border-ink/25 px-2.5 py-0.5 text-[11.5px] font-semibold uppercase tracking-wide">
+                $0 forever · AGPL-3.0
+              </span>
+            </div>
+            <p className="mt-2 text-sm leading-relaxed opacity-80">
+              The entire platform on your infrastructure: same code as hosted, every feature, no plan gates.
+              Your Postgres, your servers, your cron schedule, your Claude key (or none).
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+              {["Every feature, ungated", "Your data never leaves", "Community support on GitHub"].map((f) => (
+                <li key={f} className="flex items-start gap-2 text-sm font-medium">
+                  <Check className="text-ink" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <a
+            href="https://github.com/mehicned/linkagent"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn shrink-0 bg-ink text-body hover:opacity-90"
+          >
+            View on GitHub
+          </a>
+        </div>
       </div>
 
       <p className="mt-6 text-center text-[13px] text-faint">

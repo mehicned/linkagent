@@ -57,7 +57,7 @@ const PRODUCT_PAGES: { path: string; title: string; summary: string }[] = [
   {
     path: "/pricing",
     title: "Pricing",
-    summary: "Hosted: Starter $19/month (weekly re-crawls, 1 site), Pro $49/month (daily re-crawls, up to 10 sites). Self-hosting is free forever under AGPL-3.0.",
+    summary: "Hosted: Starter $49/month (weekly re-crawls, 1 site), Pro $99/month (daily re-crawls, 5 sites), Agency $249/month (25 sites). Self-hosting is free forever under AGPL-3.0.",
   },
   {
     path: "/alternatives",
@@ -88,7 +88,7 @@ Key facts:
 - Link budgets: about 1 new link per 250 words, max 8 per page, max 12 new inbound links per target, no anchor phrase above roughly a third of a target's profile.
 - Only in-text (contextual) links are counted; navigation and footer links are excluded from the graph.
 - Every link is human-approved; decisions persist across scheduled re-crawls (monthly, weekly, or daily).
-- Pricing: hosted Starter $19/month, Pro $49/month; self-hosting is free (AGPL-3.0). The site scan is free and requires no account: ${absoluteUrl("/")}
+- Pricing: hosted Starter $49/month, Pro $99/month, Agency $249/month; self-hosting is free (AGPL-3.0). The site scan is free and requires no account: ${absoluteUrl("/")}
 - Source code: https://github.com/mehicned/linkagent
 
 ${section("Product", PRODUCT_PAGES)}
