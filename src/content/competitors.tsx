@@ -32,7 +32,7 @@ function baseMatrix(them: { openSource: boolean | string; platforms: string; anc
       them: them.anchors,
     },
     { feature: "Implementation", us: "Injected via 2 KB script, plugin, or API; content never rewritten", them: them.implementation },
-    { feature: "Free option", us: "Free no-account scan + free self-hosting (AGPL); hosted from $49/mo", them: them.free },
+    { feature: "Free option", us: "Free no-account scan + free self-hosting (AGPL); hosted from $29/mo", them: them.free },
     {
       feature: "Works without an AI key",
       us: true,
@@ -102,11 +102,11 @@ export const competitors: CompetitorDef[] = [
           <>
             Self-hosted Linkagent is: the entire platform is open source, so you can run it at no cost
             indefinitely, which no other tool in the category offers. The no-account scan is also free, and
-            hosted plans start at $49 per month.
+            hosted plans start at $29 per month.
           </>
         ),
         aText:
-          "Self-hosted Linkagent is: the platform is open source, so you can run it at no cost indefinitely. The no-account scan is also free, and hosted plans start at $49 per month.",
+          "Self-hosted Linkagent is: the platform is open source, so you can run it at no cost indefinitely. The no-account scan is also free, and hosted plans start at $29 per month.",
       },
       {
         q: "Can I switch from Link Whisper without losing my links?",
@@ -339,7 +339,7 @@ export const competitors: CompetitorDef[] = [
           Linkagent automates the layer Internal Link Juicer leaves manual: it discovers which pages relate by
           modeling your actual content, picks varied anchors from sentences you already wrote, and applies
           budgets so the output stays editorial. The trade is that ILJ's core is free forever inside WordPress,
-          while Linkagent's hosted plans start at $49 per month, it is free to{" "}
+          while Linkagent's hosted plans start at $29 per month, it is free to{" "}
           <Link href="/open-source-internal-linking">self-host</Link>, and it works far beyond WordPress. If you're
           currently maintaining keyword dictionaries, an afternoon with the{" "}
           <Link href="/internal-linking-tool">crawl-based approach</Link> will tell you whether the manual work

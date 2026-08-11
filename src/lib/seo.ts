@@ -85,7 +85,7 @@ export function softwareApplicationSchema(): WithContext<SoftwareApplication> {
       "Open source AI internal linking software. Crawls your site, finds missing internal links with natural anchor text, and ships them with one small script.",
     offers: {
       "@type": "AggregateOffer",
-      // Self-hosted (AGPL) is $0; hosted plans are $49/$99/$249 per month.
+      // Self-hosted (AGPL) is $0; hosted plans are $29/$99/$249 per month.
       lowPrice: "0",
       highPrice: "249",
       priceCurrency: "USD",

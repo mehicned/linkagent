@@ -6,16 +6,16 @@ import { Faq } from "@/components/marketing/Faq";
 import { CtaBand } from "@/components/marketing/CtaBand";
 
 export const metadata = pageMetadata({
-  title: "Pricing: Hosted from $49/mo, Self-Hosted Free",
+  title: "Pricing: Hosted from $29/mo, Self-Hosted Free",
   description:
-    "Linkagent pricing: Starter $49/mo, Pro $99/mo for weekly crawls across 5 sites, Agency $249/mo for 25 sites. Self-hosting is free forever under AGPL-3.0.",
+    "Linkagent pricing: Starter $29/mo, Pro $99/mo for weekly crawls across 5 sites, Agency $249/mo for 25 sites. Self-hosting is free forever under AGPL-3.0.",
   path: "/pricing",
 });
 
 const TIERS = [
   {
     name: "Starter",
-    price: "$49",
+    price: "$29",
     period: "/month",
     cadence: "1 site · biweekly re-crawls",
     blurb: "The full agent for one site: crawl, score, review, ship, and keep it linked as you publish.",

@@ -126,7 +126,7 @@ export default function InternalLinkChecker() {
       <Faq items={FAQS} />
       <CtaBand
         heading="Fix what the checker finds"
-        sub="Crawl your whole site and ship the missing links with one script. Hosted plans start at $49/month."
+        sub="Crawl your whole site and ship the missing links with one script. Hosted plans start at $29/month."
       />
     </div>
   );

@@ -83,11 +83,11 @@ export const def: LandingDef = {
         <>
           Yes, twice over. The <Link href="/internal-link-checker">free internal link checker</Link> scans any
           site without an account, and the software is open source, so you can self-host everything at no cost,
-          forever. Hosted plans start at $49 per month.
+          forever. Hosted plans start at $29 per month.
         </>
       ),
       aText:
-        "Yes. The free internal link checker scans any site without an account, and the software is open source so you can self-host everything at no cost. Hosted plans start at $49 per month.",
+        "Yes. The free internal link checker scans any site without an account, and the software is open source so you can self-host everything at no cost. Hosted plans start at $29 per month.",
     },
     {
       q: "What is the best internal linking tool for large sites?",

@@ -104,13 +104,13 @@ export const def: LandingDef = {
       q: "Is the WordPress internal linking plugin free?",
       a: (
         <>
-          The plugin itself is free (GPL). The hosted platform starts at $49 per month; see{" "}
+          The plugin itself is free (GPL). The hosted platform starts at $29 per month; see{" "}
           <Link href="/pricing">pricing</Link>. And because the platform is AGPL open source, you can also point
           the plugin at your own self-hosted instance at no cost.
         </>
       ),
       aText:
-        "The plugin itself is free (GPL). The hosted platform starts at $49 per month, and because it is AGPL open source you can also point the plugin at your own self-hosted instance at no cost.",
+        "The plugin itself is free (GPL). The hosted platform starts at $29 per month, and because it is AGPL open source you can also point the plugin at your own self-hosted instance at no cost.",
     },
     {
       q: "What about links in posts I write next week?",

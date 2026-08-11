@@ -1,5 +1,5 @@
 // Plan limits. There is no free hosted plan: hosted pricing is Starter
-// $49/mo (biweekly re-crawls, 1 site), Pro $99/mo (weekly re-crawls,
+// $29/mo (biweekly re-crawls, 1 site), Pro $99/mo (weekly re-crawls,
 // 5 sites), and Agency $249/mo (weekly re-crawls, 25 sites, larger crawls).
 // Self-hosting is free under AGPL and ungated. Stripe is not wired up yet,
 // so hosted accounts run as early-access Starter until checkout ships; the
@@ -8,7 +8,7 @@
 export type Plan = "starter" | "pro" | "agency";
 
 export const PLAN_PRICING: Record<Plan, { monthlyUsd: number; label: string }> = {
-  starter: { monthlyUsd: 49, label: "Starter" },
+  starter: { monthlyUsd: 29, label: "Starter" },
   pro: { monthlyUsd: 99, label: "Pro" },
   agency: { monthlyUsd: 249, label: "Agency" },
 };
