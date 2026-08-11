@@ -8,7 +8,7 @@ import { CtaBand } from "@/components/marketing/CtaBand";
 export const metadata = pageMetadata({
   title: "Pricing: Hosted from $49/mo, Self-Hosted Free",
   description:
-    "Linkagent pricing: Starter $49/mo, Pro $99/mo for daily crawls across 5 sites, Agency $249/mo for 25 sites. Self-hosting is free forever under AGPL-3.0.",
+    "Linkagent pricing: Starter $49/mo, Pro $99/mo for weekly crawls across 5 sites, Agency $249/mo for 25 sites. Self-hosting is free forever under AGPL-3.0.",
   path: "/pricing",
 });
 
@@ -17,7 +17,7 @@ const TIERS = [
     name: "Starter",
     price: "$49",
     period: "/month",
-    cadence: "1 site · weekly re-crawls",
+    cadence: "1 site · biweekly re-crawls",
     blurb: "The full agent for one site: crawl, score, review, ship, and keep it linked as you publish.",
     features: [
       "Full-site crawls up to 200 pages",
@@ -34,11 +34,11 @@ const TIERS = [
     name: "Pro",
     price: "$99",
     period: "/month",
-    cadence: "5 sites · daily re-crawls",
-    blurb: "For publishers where content moves daily: new posts get linked within a day, across a small portfolio.",
+    cadence: "5 sites · weekly re-crawls",
+    blurb: "For publishers who ship every week: new posts get linked within days, across a small portfolio.",
     features: [
       "Everything in Starter",
-      "Daily scheduled re-crawls",
+      "Weekly scheduled re-crawls",
       "Up to 5 sites in one dashboard",
       "Crawls up to 1,000 pages per site",
     ],
@@ -50,7 +50,7 @@ const TIERS = [
     name: "Agency",
     price: "$249",
     period: "/month",
-    cadence: "25 sites · daily re-crawls",
+    cadence: "25 sites · weekly re-crawls",
     blurb: "Run the loop across a client roster, with shareable reports for every site you manage.",
     features: [
       "Everything in Pro",

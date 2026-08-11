@@ -1,6 +1,6 @@
 // Plan limits. There is no free hosted plan: hosted pricing is Starter
-// $49/mo (weekly re-crawls, 1 site), Pro $99/mo (daily re-crawls, 5 sites),
-// and Agency $249/mo (daily re-crawls, 25 sites, larger crawls).
+// $49/mo (biweekly re-crawls, 1 site), Pro $99/mo (weekly re-crawls,
+// 5 sites), and Agency $249/mo (weekly re-crawls, 25 sites, larger crawls).
 // Self-hosting is free under AGPL and ungated. Stripe is not wired up yet,
 // so hosted accounts run as early-access Starter until checkout ships; the
 // gates and UI are plan-aware so billing can slot in.
@@ -14,8 +14,8 @@ export const PLAN_PRICING: Record<Plan, { monthlyUsd: number; label: string }> =
 };
 
 export const REFRESH_OPTIONS: { hours: number; label: string; minPlan: Plan }[] = [
-  { hours: 24, label: "Daily", minPlan: "pro" },
-  { hours: 168, label: "Weekly", minPlan: "starter" },
+  { hours: 168, label: "Weekly", minPlan: "pro" },
+  { hours: 336, label: "Biweekly", minPlan: "starter" },
   { hours: 720, label: "Monthly", minPlan: "starter" },
 ];
 
@@ -35,8 +35,11 @@ export function allowedRefreshHours(plan: Plan): number[] {
 }
 
 // Used to clamp stored values so a site never refreshes faster than its
-// plan permits, even if the value predates a plan change.
+// plan permits, even if the value predates a plan or cadence change. A
+// stored value that is no longer offered (e.g. the retired daily option)
+// falls back to the fastest cadence the plan allows, preserving the
+// user's intent to refresh often.
 export function clampRefreshHours(plan: Plan, hours: number): number {
   const allowed = allowedRefreshHours(plan);
-  return allowed.includes(hours) ? hours : Math.max(...allowed);
+  return allowed.includes(hours) ? hours : Math.min(...allowed);
 }

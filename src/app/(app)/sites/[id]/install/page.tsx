@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { useSiteData } from "../site-shared";
 
 const REFRESH_OPTIONS: { hours: number; label: string; minPlan: "starter" | "pro" | "agency" }[] = [
-  { hours: 24, label: "Daily", minPlan: "pro" },
-  { hours: 168, label: "Weekly", minPlan: "starter" },
+  { hours: 168, label: "Weekly", minPlan: "pro" },
+  { hours: 336, label: "Biweekly", minPlan: "starter" },
   { hours: 720, label: "Monthly", minPlan: "starter" },
 ];
 const PLAN_RANK = { starter: 0, pro: 1, agency: 2 };

@@ -51,7 +51,7 @@ export const def: LandingDef = {
           </p>
           <p>
             Linkagent splits the work accordingly. The agent handles everything mechanical: crawling on schedule
-            (daily, weekly, or monthly), rebuilding the content model, scoring page pairs, checking link budgets,
+            (weekly, biweekly, or monthly), rebuilding the content model, scoring page pairs, checking link budgets,
             and injecting approved links. You handle policy: approve or reject suggestions, and the agent treats
             those decisions as permanent instructions. Reject a link once and it never comes back; approve one
             and it survives every re-crawl, redesign, and CMS migration, because links live in the injection

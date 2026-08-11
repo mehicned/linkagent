@@ -111,7 +111,7 @@ export const def: LandingDef = {
       a: (
         <>
           Every time you publish, in an ideal world: each new post is born an orphan. Practically, that is why
-          Linkagent re-crawls on a schedule (monthly, weekly, or daily depending on plan) and treats the audit as
+          Linkagent re-crawls on a schedule (monthly, biweekly, or weekly depending on plan) and treats the audit as
           a continuous process rather than an annual project.
         </>
       ),
