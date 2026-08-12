@@ -14,7 +14,14 @@ function getClient(): Resend | null {
   return client;
 }
 
-export async function sendEmail(opts: { to: string; subject: string; text: string; html?: string }): Promise<void> {
+export async function sendEmail(opts: {
+  to: string;
+  subject: string;
+  text: string;
+  html?: string;
+  /** Extra headers, e.g. List-Unsubscribe on non-transactional mail. */
+  headers?: Record<string, string>;
+}): Promise<void> {
   const resend = getClient();
   if (!resend) {
     console.warn(`[email] RESEND_API_KEY not set; dropped email to ${opts.to}: ${opts.subject}`);
@@ -26,6 +33,7 @@ export async function sendEmail(opts: { to: string; subject: string; text: strin
     subject: opts.subject,
     text: opts.text,
     html: opts.html,
+    headers: opts.headers,
   });
   if (error) throw new Error(`Email send failed: ${error.message}`);
 }

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db, freeScans } from "@/lib/db";
 import { CopyLink } from "./CopyLink";
+import { EmailReport } from "./EmailReport";
 
 // Shareable by link, never discoverable by search: these reports carry
 // other people's site data, so they stay out of every index.
@@ -33,6 +34,7 @@ export default async function ScanReportPage({ params }: { params: Promise<{ tok
   if (!scan) notFound();
 
   const samples = JSON.parse(scan.samples) as { from: string; to: string; anchor: string }[];
+  const orphanSamples = JSON.parse(scan.orphanSamples) as string[];
   const { score, grade } = scoreScan(scan.oppCount, scan.pagesScanned);
   const locked = Math.max(scan.oppCount - samples.length, 0);
   const gradeColor = score >= 75 ? "text-good" : score >= 55 ? "text-warn" : "text-bad";
@@ -87,6 +89,24 @@ export default async function ScanReportPage({ params }: { params: Promise<{ tok
           </div>
         )}
 
+        {scan.orphanCount > 0 && (
+          <div className="border-b border-line/60 px-5 py-3">
+            <p className="text-[15px]">
+              <span className="num font-semibold text-warn">{scan.orphanCount}</span>{" "}
+              <span className="font-medium">
+                {scan.orphanCount === 1 ? "page has" : "pages have"} no inbound links
+              </span>{" "}
+              <span className="text-muted">from the body text of any page we read</span>
+            </p>
+            {orphanSamples.length > 0 && (
+              <p className="mono mt-1.5 truncate text-[12.5px] text-faint">
+                {orphanSamples.slice(0, 3).join("  ·  ")}
+                {scan.orphanCount > 3 ? `  ·  +${scan.orphanCount - 3} more` : ""}
+              </p>
+            )}
+          </div>
+        )}
+
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
           <p className="text-sm text-muted">
             {locked > 0 ? (
@@ -98,9 +118,25 @@ export default async function ScanReportPage({ params }: { params: Promise<{ tok
             )}
           </p>
           <Link href={`/signup?scan=${scan.token}`} className="btn btn-primary">
-            Fix these free
+            Fix the whole site
           </Link>
         </div>
+      </div>
+
+      <EmailReport token={scan.token} host={scan.host} />
+
+      {/* Reports get pasted into Slack threads and client emails, so the
+          footer of a shared one has to work as an invitation, not a credit. */}
+      <div className="card mt-5 flex flex-wrap items-center justify-between gap-4 px-5 py-4">
+        <div>
+          <p className="text-[15px] font-medium">Is your own site linked properly?</p>
+          <p className="mt-0.5 text-sm text-muted">
+            Free scan, no account, about 20 seconds. Open source, so you can also run it yourself.
+          </p>
+        </div>
+        <Link href="/internal-link-checker" className="btn btn-ghost">
+          Scan my site
+        </Link>
       </div>
 
       <p className="mt-6 text-center text-xs text-faint">
@@ -108,7 +144,7 @@ export default async function ScanReportPage({ params }: { params: Promise<{ tok
         <Link href="/" className="text-muted underline underline-offset-4 hover:text-body">
           Linkagent
         </Link>
-        , the open source internal linking agent. Scan your own site free.
+        , the open source internal linking agent.
       </p>
     </div>
   );

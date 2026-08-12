@@ -11,6 +11,7 @@ export default async function OgImage({ params }: { params: Promise<{ token: str
   const [scan] = await db.select().from(freeScans).where(eq(freeScans.token, token)).limit(1);
   const host = scan?.host ?? "your site";
   const count = scan?.oppCount ?? 0;
+  const orphans = scan?.orphanCount ?? 0;
   const pagesScanned = scan?.pagesScanned ?? 0;
   const density = count / Math.max(pagesScanned, 1);
   const score = Math.round(Math.min(95, Math.max(20, 95 - density * 25)));
@@ -40,12 +41,27 @@ export default async function OgImage({ params }: { params: Promise<{ token: str
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", flexDirection: "column", maxWidth: 800 }}>
             <span style={{ color: "#f2f2f3", fontSize: 62, fontWeight: 700 }}>{host}</span>
-            <span style={{ color: "#84cc16", fontSize: 44, fontWeight: 700, marginTop: 22 }}>
-              {count} missing internal links
-            </span>
-            <span style={{ color: "#9a9aa3", fontSize: 27, marginTop: 10 }}>
-              found in just the first {pagesScanned} pages scanned
-            </span>
+            {/* Orphan pages are the line that makes people click, so they lead
+                whenever the scan found any. */}
+            {orphans > 0 ? (
+              <>
+                <span style={{ color: "#84cc16", fontSize: 44, fontWeight: 700, marginTop: 22 }}>
+                  {orphans} orphan {orphans === 1 ? "page" : "pages"}, {count} missing links
+                </span>
+                <span style={{ color: "#9a9aa3", fontSize: 27, marginTop: 10 }}>
+                  found in the first {pagesScanned} pages scanned
+                </span>
+              </>
+            ) : (
+              <>
+                <span style={{ color: "#84cc16", fontSize: 44, fontWeight: 700, marginTop: 22 }}>
+                  {count} missing internal links
+                </span>
+                <span style={{ color: "#9a9aa3", fontSize: 27, marginTop: 10 }}>
+                  found in just the first {pagesScanned} pages scanned
+                </span>
+              </>
+            )}
           </div>
           <div
             style={{

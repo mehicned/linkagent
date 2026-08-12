@@ -165,6 +165,11 @@ export const freeScans = pgTable("free_scans", {
   totalUrls: integer("total_urls").notNull().default(0),
   pagesScanned: integer("pages_scanned").notNull().default(0),
   oppCount: integer("opp_count").notNull().default(0),
+  // Sampled pages with no inbound in-text link from any other sampled page.
+  // Partial by definition (the teaser only reads a slice of the site), so it
+  // is always reported against pagesScanned, never as a whole-site number.
+  orphanCount: integer("orphan_count").notNull().default(0),
+  orphanSamples: text("orphan_samples").notNull().default("[]"), // JSON string[] of paths
   sections: text("sections").notNull().default("[]"),
   samples: text("samples").notNull().default("[]"), // JSON [{from,to,anchor}]
   claimedSiteId: integer("claimed_site_id"),
@@ -191,6 +196,47 @@ export const linkClicks = pgTable(
     index("clicks_site_idx").on(t.siteId),
   ],
 );
+
+// Someone who asked us to email them their free scan report. The follow-up
+// sequence is a small state machine: stage counts emails already sent, nextAt
+// is when the next one is due, and unsubscribedAt stops it for good.
+export const scanLeads = pgTable(
+  "scan_leads",
+  {
+    id: serial("id").primaryKey(),
+    scanId: integer("scan_id").notNull(),
+    email: text("email").notNull(),
+    // Opaque token in every email footer so unsubscribing needs no login.
+    token: text("token").notNull().unique(),
+    stage: integer("stage").notNull().default(0),
+    nextAt: bigint("next_at", { mode: "number" }),
+    unsubscribedAt: bigint("unsubscribed_at", { mode: "number" }),
+    convertedUserId: text("converted_user_id"),
+    createdAt: bigint("created_at", { mode: "number" }).notNull(),
+  },
+  (t) => [uniqueIndex("scan_leads_scan_email_idx").on(t.scanId, t.email)],
+);
+
+// Referral codes: one per user, both sides get a free month when a code is
+// used on a first paid checkout.
+export const referrals = pgTable("referrals", {
+  id: serial("id").primaryKey(),
+  userId: text("user_id").notNull().unique(),
+  code: text("code").notNull().unique(),
+  createdAt: bigint("created_at", { mode: "number" }).notNull(),
+});
+
+export const referralRedemptions = pgTable("referral_redemptions", {
+  id: serial("id").primaryKey(),
+  code: text("code").notNull(),
+  referrerUserId: text("referrer_user_id").notNull(),
+  // The account that signed up with the code. Unique so one account can
+  // only ever be counted once.
+  invitedUserId: text("invited_user_id").notNull().unique(),
+  // Set once the referrer's free month has actually been applied in Stripe.
+  rewardedAt: bigint("rewarded_at", { mode: "number" }),
+  createdAt: bigint("created_at", { mode: "number" }).notNull(),
+});
 
 export type Site = typeof sites.$inferSelect;
 export type Page = typeof pages.$inferSelect;

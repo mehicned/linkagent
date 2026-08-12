@@ -1,6 +1,6 @@
-=== Linkagent ===
+=== Linkagent - Internal Links, Orphan Pages and Link Suggestions ===
 Contributors: linkagent
-Tags: internal links, seo, internal linking, link building, ai
+Tags: internal links, internal linking, seo, link suggestions, orphan pages
 Requires at least: 5.8
 Tested up to: 6.7
 Stable tag: 1.0.0
@@ -8,11 +8,21 @@ Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Internal linking on autopilot. Approve AI-found internal links once, and they go live on your site with a 2 KB script.
+Find the posts nothing links to, free and offline. Then let Linkagent suggest the internal links to fix them and serve the ones you approve.
 
 == Description ==
 
-Linkagent crawls your site, finds the internal links you are missing, and picks anchor text that already exists in your copy. You approve the links you want in the Linkagent dashboard. This plugin adds the tiny script that serves them on your pages.
+Internal linking is the highest-leverage SEO work almost nobody keeps up with. Every post you publish starts out with nothing pointing at it, and fixing that by hand stops happening about three weeks after any audit.
+
+This plugin does two things.
+
+**1. It finds your orphan posts, with no account and no signup.**
+
+Under Tools, then Internal links, you get a report of every published post and page that has no links pointing at it from inside your other content. Links in menus, sidebars and footers are deliberately ignored, because they appear on every page and so say nothing about which posts matter. The whole report runs on your own site: nothing is sent anywhere.
+
+**2. It serves the internal links you approve in Linkagent.**
+
+Linkagent crawls your site, models what each page is about, and finds the links that should exist between related pages. Anchor text is never generated: a suggestion only exists if the phrase already appears word-for-word in the source sentence. You approve the ones you want, and this plugin adds the small script that serves them.
 
 What the script does:
 
@@ -26,11 +36,20 @@ Linkagent is open source. The platform is AGPL-3.0 and the embed script is MIT. 
 == Installation ==
 
 1. Install and activate the plugin.
-2. Create a Linkagent account at linkagent.app and add your site (there is a free no-signup scan to try first; hosted plans start at $29/month, or self-host the open source platform for free).
-3. Copy the site key from the Install page in the dashboard.
-4. Paste it in Settings, then Linkagent, and save.
+2. Open Tools, then Internal links. The orphan report works immediately, with no account.
+3. To fix them automatically, add your site at linkagent.app (there is a free no-signup scan to try first; hosted plans start at $29/month, or self-host the open source platform for free).
+4. Copy the site key from the Install page in the dashboard.
+5. Paste it in Settings, then Linkagent, and save.
 
 == Frequently Asked Questions ==
+
+= Does the orphan report need an account? =
+
+No. It reads your own published content and works entirely inside WordPress. Nothing is sent to any server.
+
+= Why don't menu and footer links count? =
+
+Because they sit on every page. A link that appears everywhere tells search engines nothing about which posts are important, which is exactly why a post whose only inbound links are boilerplate behaves like an orphan.
 
 = Does this change my content? =
 
@@ -46,9 +65,18 @@ Google renders JavaScript, so injected links are seen and counted. If you prefer
 
 = How much does it cost? =
 
-The plugin is free. The Linkagent platform offers a free no-signup site scan; hosted plans start at $29/month, and because the platform is open source (AGPL-3.0) you can also self-host it for free and point this plugin at your own instance.
+The plugin is free, including the orphan report. The Linkagent platform offers a free no-signup site scan; hosted plans start at $29/month, and because the platform is open source (AGPL-3.0) you can also self-host it for free and point this plugin at your own instance.
+
+= How do I self-host? =
+
+Set the Server field in the plugin settings to your own Linkagent instance. The code is at github.com/mehicned/linkagent.
+
+== Screenshots ==
+
+1. The internal links report: every published post with nothing pointing at it.
+2. Plugin settings, where the site key from your Linkagent dashboard goes.
 
 == Changelog ==
 
 = 1.0.0 =
-* First release.
+* First release: internal link report with orphan detection, and delivery of approved Linkagent links.

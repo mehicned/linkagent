@@ -24,6 +24,15 @@ export function Analytics() {
     trackPageView(pathname);
   }, [pathname]);
 
+  // A referral code survives the trip through signup and onboarding in a
+  // first-party cookie; checkout reads it server side.
+  useEffect(() => {
+    const ref = new URLSearchParams(window.location.search).get("ref");
+    if (!ref || !/^[A-Za-z0-9]{4,16}$/.test(ref)) return;
+    const maxAge = 60 * 60 * 24 * 30;
+    document.cookie = `la_ref=${ref.toUpperCase()}; path=/; max-age=${maxAge}; samesite=lax`;
+  }, [pathname]);
+
   return (
     <>
       {GA_ID && (

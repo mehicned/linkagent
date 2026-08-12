@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 import { eq } from "drizzle-orm";
 import { db, subscriptions } from "@/lib/db";
 import { getStripe, planForPrice } from "@/lib/stripe";
+import { redeemReferral } from "@/lib/referrals";
 
 // Stripe webhook: the single source of truth for subscription state.
 // Configure in Stripe with events: checkout.session.completed,
@@ -32,6 +33,12 @@ export async function POST(req: NextRequest) {
           typeof session.subscription === "string" ? session.subscription : session.subscription.id,
         );
         await syncSubscription(sub);
+        // Both sides of a referral: the invited account's discount was applied
+        // at checkout, the referrer's is credited now that money has moved.
+        const meta = sub.metadata ?? {};
+        if (meta.referralCode && meta.userId) {
+          await redeemReferral(meta.referralCode, meta.userId);
+        }
       }
       break;
     }

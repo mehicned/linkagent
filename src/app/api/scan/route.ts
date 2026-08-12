@@ -63,6 +63,7 @@ export async function POST(req: NextRequest) {
       totalUrls: cached.totalUrls,
       pagesScanned: cached.pagesScanned,
       oppCount: cached.oppCount,
+      orphanCount: cached.orphanCount,
       samples: JSON.parse(cached.samples),
       cached: true,
     });
@@ -173,6 +174,13 @@ export async function POST(req: NextRequest) {
     if (samples.length === SAMPLE_COUNT) break;
   }
 
+  // Orphans among the sampled pages: nothing in the sample links to them in
+  // body text. The home page is excluded because it lives in the nav, and nav
+  // links are deliberately not counted anywhere in the product.
+  const orphanPaths = crawled
+    .map((p, i) => (inDegree[i] === 0 && p.path !== "/" ? p.path : null))
+    .filter((p): p is string => p !== null);
+
   const token = "scan_" + crypto.randomBytes(8).toString("hex");
   await db.insert(freeScans)
     .values({
@@ -183,6 +191,8 @@ export async function POST(req: NextRequest) {
       totalUrls: Math.max(total, crawled.length),
       pagesScanned: crawled.length,
       oppCount: opps.length,
+      orphanCount: orphanPaths.length,
+      orphanSamples: JSON.stringify(orphanPaths.slice(0, 8)),
       sections: JSON.stringify(sections),
       samples: JSON.stringify(samples),
       ipHash,
@@ -195,6 +205,7 @@ export async function POST(req: NextRequest) {
     totalUrls: Math.max(total, crawled.length),
     pagesScanned: crawled.length,
     oppCount: opps.length,
+    orphanCount: orphanPaths.length,
     samples,
   });
 }

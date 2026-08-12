@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { PlanPicker } from "@/components/PlanPicker";
+import { ReferralCard } from "@/components/ReferralCard";
 
 interface BillingState {
   plan: string;
@@ -77,6 +78,8 @@ export default function BillingPage() {
           <PlanPicker heading="Pick your plan" />
         </div>
       )}
+
+      {state !== null && <ReferralCard />}
     </div>
   );
 }
