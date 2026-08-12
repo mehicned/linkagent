@@ -19,7 +19,7 @@ export async function register() {
       const now = Date.now();
       for (const site of all) {
         if (site.status !== "ready") continue;
-        const hours = clampRefreshHours(getUserPlan(site.userId), site.refreshHours);
+        const hours = clampRefreshHours(await getUserPlan(site.userId), site.refreshHours);
         const due = !site.lastCrawlAt || now - site.lastCrawlAt > hours * 3600 * 1000;
         if (due) await runPipeline(site.id);
       }

@@ -9,12 +9,32 @@ export function AuthForm({ mode }: { mode: "signup" | "login" }) {
   const router = useRouter();
   const params = useSearchParams();
   const scanToken = params.get("scan");
+  const plan = params.get("plan");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
   async function afterAuth() {
+    // Arrived from a pricing CTA: resume checkout for the chosen plan.
+    if (plan) {
+      try {
+        const res = await fetch("/api/billing/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ plan }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.url) {
+            window.location.href = data.url;
+            return;
+          }
+        }
+      } catch {
+        /* billing not configured yet; continue into the app */
+      }
+    }
     if (scanToken) {
       const res = await fetch(`/api/scan/${scanToken}/claim`, { method: "POST" });
       if (res.ok) {
@@ -44,7 +64,7 @@ export function AuthForm({ mode }: { mode: "signup" | "login" }) {
     await afterAuth();
   }
 
-  const other = scanToken ? `?scan=${scanToken}` : "";
+  const other = scanToken ? `?scan=${scanToken}` : plan ? `?plan=${plan}` : "";
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-11rem)] w-full max-w-sm flex-col justify-center">

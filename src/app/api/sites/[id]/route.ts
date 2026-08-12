@@ -61,7 +61,7 @@ export async function GET(_req: NextRequest, ctx: { params: Promise<{ id: string
 
   return NextResponse.json({
     site,
-    plan: getUserPlan(user.id),
+    plan: await getUserPlan(user.id),
     pages: sitePages,
     clusters: siteClusters.map((c) => ({ ...c, terms: JSON.parse(c.terms) as string[] })),
     opportunities: opps
@@ -95,7 +95,7 @@ export async function PATCH(req: NextRequest, ctx: { params: Promise<{ id: strin
   if (typeof body?.contentPatches === "boolean") {
     (updates as Record<string, unknown>).contentPatches = body.contentPatches ? 1 : 0;
   }
-  if (allowedRefreshHours(getUserPlan(user.id)).includes(body?.refreshHours)) {
+  if (allowedRefreshHours(await getUserPlan(user.id)).includes(body?.refreshHours)) {
     updates.refreshHours = body.refreshHours;
   }
   if (Number.isInteger(body?.maxLinksPerPage) && body.maxLinksPerPage >= 1 && body.maxLinksPerPage <= 20) {

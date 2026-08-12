@@ -143,6 +143,29 @@ export function Sidebar() {
           <ThemeToggle className="shrink-0" />
           <button
             onClick={async () => {
+              // Subscribed users get the Stripe portal; everyone else the
+              // pricing page.
+              try {
+                const res = await fetch("/api/billing/portal", { method: "POST" });
+                if (res.ok) {
+                  const data = await res.json();
+                  if (data.url) {
+                    window.location.href = data.url;
+                    return;
+                  }
+                }
+              } catch {
+                /* fall through */
+              }
+              router.push("/pricing");
+            }}
+            className="btn btn-ghost btn-sm shrink-0"
+            title="Manage your plan and invoices"
+          >
+            Billing
+          </button>
+          <button
+            onClick={async () => {
               await signOut();
               router.push("/");
               router.refresh();

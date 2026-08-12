@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import { db, sites, opportunities, pages } from "@/lib/db";
 import { stripWww } from "@/lib/extract";
 import { requireUser, claimUnownedSites } from "@/lib/session";
+import { getPlanState, PLAN_LIMITS } from "@/lib/plans";
 
 export async function GET() {
   const user = await requireUser();
@@ -30,6 +31,25 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const user = await requireUser();
   if (!user) return NextResponse.json({ error: "Sign in first." }, { status: 401 });
+
+  const planState = await getPlanState(user.id);
+  if (!planState.allowed) {
+    return NextResponse.json(
+      { error: "Pick a plan to add sites. Head to the pricing page to get started." },
+      { status: 402 },
+    );
+  }
+  const limits = PLAN_LIMITS[planState.plan];
+  const [owned] = await db.select({ n: count() }).from(sites).where(eq(sites.userId, user.id));
+  if ((owned?.n ?? 0) >= limits.sites) {
+    return NextResponse.json(
+      {
+        error: `Your ${planState.plan} plan includes ${limits.sites} site${limits.sites === 1 ? "" : "s"}. Upgrade to add more.`,
+      },
+      { status: 402 },
+    );
+  }
+
   const body = await req.json().catch(() => null);
   const rawUrl = typeof body?.url === "string" ? body.url.trim() : "";
   if (!rawUrl) return NextResponse.json({ error: "Enter a site URL." }, { status: 400 });
@@ -48,7 +68,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "That does not look like a valid host." }, { status: 400 });
   }
 
-  const maxPages = Number(process.env.LINKAGENT_MAX_PAGES) || 500;
+  const maxPages = Math.min(Number(process.env.LINKAGENT_MAX_PAGES) || 500, limits.pagesPerSite);
   const [site] = await db
     .insert(sites)
     .values({

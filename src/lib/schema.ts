@@ -36,6 +36,22 @@ export const sites = pgTable("sites", {
   createdAt: bigint("created_at", { mode: "number" }).notNull(),
 });
 
+// One Stripe subscription per user. Kept in sync by the Stripe webhook;
+// getUserPlan() reads from here. No row = early-access (pre-billing) user.
+export const subscriptions = pgTable("subscriptions", {
+  id: serial("id").primaryKey(),
+  userId: text("user_id").notNull().unique(),
+  stripeCustomerId: text("stripe_customer_id").notNull().unique(),
+  stripeSubscriptionId: text("stripe_subscription_id"),
+  plan: text("plan").notNull().default("starter"), // starter | pro | agency
+  // Stripe subscription status: active | trialing | past_due | canceled |
+  // incomplete | unpaid. Plan benefits apply while active/trialing/past_due.
+  status: text("status").notNull().default("incomplete"),
+  currentPeriodEnd: bigint("current_period_end", { mode: "number" }),
+  createdAt: bigint("created_at", { mode: "number" }).notNull(),
+  updatedAt: bigint("updated_at", { mode: "number" }).notNull(),
+});
+
 // One Google Search Console grant per user covers all their sites.
 export const gscConnections = pgTable("gsc_connections", {
   id: serial("id").primaryKey(),

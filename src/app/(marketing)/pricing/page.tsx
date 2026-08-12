@@ -2,6 +2,7 @@ import Link from "next/link";
 import { pageMetadata, softwareApplicationSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/marketing/JsonLd";
 import { PageHero } from "@/components/marketing/PageHero";
+import { PlanCta } from "@/components/marketing/PlanCta";
 import { Faq } from "@/components/marketing/Faq";
 import { CtaBand } from "@/components/marketing/CtaBand";
 
@@ -182,12 +183,7 @@ export default function PricingPage() {
               ))}
             </ul>
             <div className="mt-auto pt-6">
-              <Link
-                href={tier.cta.href}
-                className={`btn w-full justify-center ${tier.highlight ? "btn-primary" : "btn-ghost"}`}
-              >
-                {tier.cta.label}
-              </Link>
+              <PlanCta plan={tier.name.toLowerCase()} label={tier.cta.label} highlight={tier.highlight} />
             </div>
           </div>
         ))}

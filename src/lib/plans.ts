@@ -1,9 +1,15 @@
+import { eq } from "drizzle-orm";
+import { db, subscriptions } from "./db";
+
 // Plan limits. There is no free hosted plan: hosted pricing is Starter
-// $29/mo (biweekly re-crawls, 1 site), Pro $99/mo (weekly re-crawls,
-// 5 sites), and Agency $249/mo (weekly re-crawls, 25 sites, larger crawls).
-// Self-hosting is free under AGPL and ungated. Stripe is not wired up yet,
-// so hosted accounts run as early-access Starter until checkout ships; the
-// gates and UI are plan-aware so billing can slot in.
+// $29/mo (biweekly re-crawls, 1 site, 200 pages), Pro $99/mo (weekly
+// re-crawls, 5 sites, 1,000 pages), and Agency $249/mo (weekly re-crawls,
+// 25 sites, 5,000 pages). Self-hosting is free under AGPL and ungated.
+//
+// Rollout switch: while BILLING_ENFORCED is unset, accounts without a
+// subscription run as early-access Starter (the promise on the pricing
+// page). Set BILLING_ENFORCED=1 to require an active subscription for
+// creating sites and crawling.
 
 export type Plan = "starter" | "pro" | "agency";
 
@@ -11,6 +17,12 @@ export const PLAN_PRICING: Record<Plan, { monthlyUsd: number; label: string }> =
   starter: { monthlyUsd: 29, label: "Starter" },
   pro: { monthlyUsd: 99, label: "Pro" },
   agency: { monthlyUsd: 249, label: "Agency" },
+};
+
+export const PLAN_LIMITS: Record<Plan, { sites: number; pagesPerSite: number }> = {
+  starter: { sites: 1, pagesPerSite: 200 },
+  pro: { sites: 5, pagesPerSite: 1000 },
+  agency: { sites: 25, pagesPerSite: 5000 },
 };
 
 export const REFRESH_OPTIONS: { hours: number; label: string; minPlan: Plan }[] = [
@@ -21,9 +33,37 @@ export const REFRESH_OPTIONS: { hours: number; label: string; minPlan: Plan }[] 
 
 const PLAN_RANK: Record<Plan, number> = { starter: 0, pro: 1, agency: 2 };
 
-export function getUserPlan(_userId: string | null): Plan {
-  // Early access until billing ships: everyone gets Starter behavior.
-  return "starter";
+// Subscription statuses that grant plan benefits. past_due keeps access
+// during the dunning window; Stripe flips it to canceled/unpaid if payment
+// never recovers, and the webhook records that.
+const ACTIVE_STATUSES = new Set(["active", "trialing", "past_due"]);
+
+export function billingEnforced(): boolean {
+  return process.env.BILLING_ENFORCED === "1";
+}
+
+export interface PlanState {
+  plan: Plan;
+  // Whether the user has an active paid subscription (vs early access).
+  subscribed: boolean;
+  // Whether the account is allowed to create sites / crawl right now.
+  allowed: boolean;
+}
+
+export async function getPlanState(userId: string | null): Promise<PlanState> {
+  if (userId) {
+    const [row] = await db.select().from(subscriptions).where(eq(subscriptions.userId, userId)).limit(1);
+    if (row && ACTIVE_STATUSES.has(row.status)) {
+      return { plan: row.plan as Plan, subscribed: true, allowed: true };
+    }
+  }
+  // No (active) subscription: early access on Starter terms until billing
+  // is enforced, then locked.
+  return { plan: "starter", subscribed: false, allowed: !billingEnforced() };
+}
+
+export async function getUserPlan(userId: string | null): Promise<Plan> {
+  return (await getPlanState(userId)).plan;
 }
 
 export function planAllows(plan: Plan, minPlan: Plan): boolean {
