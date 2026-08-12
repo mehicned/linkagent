@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 
-const APP_PATHS = ["/dashboard", "/sites", "/api/", "/scan/", "/login", "/signup"];
+const APP_PATHS = ["/dashboard", "/sites", "/api/", "/scan/", "/login", "/signup", "/forgot-password", "/reset-password"];
 
 // AI/answer-engine crawlers, explicitly welcomed: being crawlable by these is
 // how the site gets cited in AI Overviews, ChatGPT, Claude, and Perplexity

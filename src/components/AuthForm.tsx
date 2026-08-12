@@ -82,6 +82,13 @@ export function AuthForm({ mode }: { mode: "signup" | "login" }) {
         </button>
       </form>
       {error && <p className="mt-3 text-sm text-bad">{error}</p>}
+      {mode === "login" && (
+        <p className="mt-3 text-sm">
+          <Link href="/forgot-password" className="text-faint underline underline-offset-4 hover:text-body">
+            Forgot your password?
+          </Link>
+        </p>
+      )}
 
       <p className="mt-6 text-sm text-muted">
         {mode === "signup" ? (

@@ -29,6 +29,8 @@ export const STATIC_ROUTES: StaticRoute[] = [
   { path: "/open-source-internal-linking", priority: 0.8, changeFrequency: "weekly" },
   { path: "/integrations/wordpress", priority: 0.7, changeFrequency: "monthly" },
   { path: "/pricing", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/privacy", priority: 0.2, changeFrequency: "monthly" },
+  { path: "/terms", priority: 0.2, changeFrequency: "monthly" },
   { path: "/alternatives", priority: 0.7, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.8, changeFrequency: "daily" },
   ...COMPETITOR_SLUGS.map((slug) => ({
@@ -94,6 +96,8 @@ export const FOOTER_COLUMNS: { heading: string; links: FooterLink[] }[] = [
         external: true,
       },
       { label: "llms.txt", href: "/llms.txt" },
+      { label: "Privacy policy", href: "/privacy" },
+      { label: "Terms of service", href: "/terms" },
     ],
   },
 ];
