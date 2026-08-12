@@ -32,23 +32,50 @@ function linkagent_get_host() {
 }
 
 /**
- * Print the embed script in the footer of public pages.
+ * Enqueue the embed script on public pages.
  */
-function linkagent_print_script() {
+function linkagent_enqueue_script() {
 	if ( is_admin() || is_feed() || is_preview() ) {
 		return;
 	}
-	$key = linkagent_get_key();
-	if ( ! $key ) {
+	if ( ! linkagent_get_key() ) {
 		return;
 	}
-	printf(
-		'<script src="%s" data-key="%s" defer></script>' . "\n",
-		esc_url( linkagent_get_host() . '/linkagent.js' ),
-		esc_attr( $key )
+	// No version string on purpose: the script is served by the Linkagent
+	// service, which versions and cache-busts it itself. A ?ver here would
+	// only fight that.
+	// phpcs:disable WordPress.WP.EnqueuedResourceParameters.MissingVersion
+	wp_enqueue_script(
+		'linkagent',
+		linkagent_get_host() . '/linkagent.js',
+		array(),
+		null,
+		true
+	);
+	// phpcs:enable WordPress.WP.EnqueuedResourceParameters.MissingVersion
+}
+add_action( 'wp_enqueue_scripts', 'linkagent_enqueue_script' );
+
+/**
+ * The script identifies the site by a data attribute, and must not block
+ * rendering. WordPress has no enqueue argument for either before 6.3, so both
+ * are added to the tag itself.
+ */
+function linkagent_script_tag( $tag, $handle ) {
+	if ( 'linkagent' !== $handle ) {
+		return $tag;
+	}
+	$key = linkagent_get_key();
+	if ( ! $key ) {
+		return $tag;
+	}
+	return str_replace(
+		' src=',
+		' data-key="' . esc_attr( $key ) . '" defer src=',
+		$tag
 	);
 }
-add_action( 'wp_footer', 'linkagent_print_script', 99 );
+add_filter( 'script_loader_tag', 'linkagent_script_tag', 10, 2 );
 
 /* -------------------------------------------------------------------------
  * Internal link report

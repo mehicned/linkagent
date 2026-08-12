@@ -89,6 +89,11 @@ The plugin is free, including the orphan report. The Linkagent platform offers a
 
 Set the Server field in the plugin settings to your own Linkagent instance. The code is at github.com/mehicned/linkagent.
 
+== Screenshots ==
+
+1. The internal links report: every published post and page with nothing pointing at it, and how many internal links your content actually has.
+2. Settings, where the site key from your Linkagent dashboard goes. Self-hosters point the Server field at their own instance.
+
 == Changelog ==
 
 = 1.0.0 =
