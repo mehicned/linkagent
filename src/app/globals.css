@@ -238,3 +238,24 @@ button:focus-visible {
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* Feedback widget: the panel pops from the button it grew out of. */
+@keyframes la-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.pop-in {
+  animation: la-pop-in 0.16s ease-out;
+  transform-origin: bottom right;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop-in {
+    animation: none;
+  }
+}

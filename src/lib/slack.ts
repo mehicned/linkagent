@@ -120,3 +120,46 @@ export async function notifySignup(input: {
     ],
   });
 }
+
+/** How the sender felt, straight from the widget's three faces. */
+export type FeedbackMood = "love" | "meh" | "bug";
+
+const MOOD: Record<FeedbackMood, { emoji: string; label: string }> = {
+  love: { emoji: ":heart_eyes:", label: "loving it" },
+  meh: { emoji: ":thinking_face:", label: "confused" },
+  bug: { emoji: ":lady_beetle:", label: "something broke" },
+};
+
+export async function notifyFeedback(input: {
+  message: string;
+  /** The in-app path the widget was opened on. */
+  page: string;
+  mood: FeedbackMood;
+  email?: string | null;
+}): Promise<void> {
+  const { message, page, mood, email } = input;
+  const { emoji, label } = MOOD[mood] ?? MOOD.meh;
+  const from = email ? esc(email) : "signed out";
+
+  await notifySlack({
+    text: `Feedback from ${from} on ${page}: ${message.slice(0, 140)}`,
+    blocks: [
+      {
+        type: "section",
+        text: { type: "mrkdwn", text: `${emoji}  *Feedback* (${label})\n>${esc(message).replace(/\n/g, "\n>")}` },
+      },
+      {
+        type: "context",
+        elements: [
+          {
+            type: "mrkdwn",
+            text: [
+              email ? `<mailto:${esc(email)}|${esc(email)}>` : "_signed out_",
+              `\`${esc(page)}\``,
+            ].join("  ·  "),
+          },
+        ],
+      },
+    ],
+  });
+}
