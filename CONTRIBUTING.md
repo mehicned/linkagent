@@ -2,6 +2,13 @@
 
 Thanks for wanting to help. Linkagent is AGPL-3.0 licensed (the embed script stays MIT) and contributions of any size are welcome.
 
+## Sign your commits (DCO)
+
+Contributions must be certified under the [Developer Certificate of Origin](DCO): add a
+`Signed-off-by: Your Name <you@example.com>` line to each commit, which `git commit -s` does
+automatically. It certifies you have the right to contribute the code under the project's
+licenses — no CLA, no paperwork beyond that one line.
+
 ## Getting set up
 
 You need Node 20+ and a Postgres database (a free Neon project works).

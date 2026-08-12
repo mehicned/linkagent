@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "node:crypto";
-import { and, desc, eq, gte, isNull } from "drizzle-orm";
+import { and, count, desc, eq, gte, isNull } from "drizzle-orm";
 import { db, freeScans } from "@/lib/db";
 import { discoverStructure, crawlSite, crawlUrls } from "@/lib/crawler";
 import { stripWww } from "@/lib/extract";
@@ -14,6 +14,17 @@ export const maxDuration = 120;
 const TEASER_PAGES = 20;
 const SAMPLE_COUNT = 3;
 const CACHE_DAYS = 7;
+// Fresh (cache-missing) scans cost real crawl compute, so they are rate
+// limited: per anonymous IP per hour, plus a global hourly circuit breaker
+// against distributed waves. Cached repeats are always free.
+const SCANS_PER_IP_PER_HOUR = 5;
+const SCANS_GLOBAL_PER_HOUR = 100;
+
+function hashIp(req: NextRequest): string {
+  const ip = (req.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
+  const salt = process.env.BETTER_AUTH_SECRET ?? "linkagent";
+  return crypto.createHash("sha256").update(`${salt}:${ip}`).digest("hex").slice(0, 32);
+}
 
 // Anonymous teaser scan for the landing page: quick structure read plus a
 // shallow crawl of a handful of pages, heuristic opportunities only. The
@@ -55,6 +66,28 @@ export async function POST(req: NextRequest) {
       samples: JSON.parse(cached.samples),
       cached: true,
     });
+  }
+
+  const hourAgo = Date.now() - 3600_000;
+  const ipHash = hashIp(req);
+  if (!user) {
+    const [byIp] = await db
+      .select({ n: count() })
+      .from(freeScans)
+      .where(and(eq(freeScans.ipHash, ipHash), gte(freeScans.createdAt, hourAgo)));
+    if ((byIp?.n ?? 0) >= SCANS_PER_IP_PER_HOUR) {
+      return NextResponse.json(
+        { error: "You've hit the free scan limit for now. Try again in an hour, or sign up to crawl your whole site." },
+        { status: 429 },
+      );
+    }
+  }
+  const [global] = await db.select({ n: count() }).from(freeScans).where(gte(freeScans.createdAt, hourAgo));
+  if ((global?.n ?? 0) >= SCANS_GLOBAL_PER_HOUR) {
+    return NextResponse.json(
+      { error: "The free scanner is at capacity right now. Try again in a little while." },
+      { status: 429 },
+    );
   }
 
   const { total, sections } = await discoverStructure(parsed.origin);
@@ -152,6 +185,7 @@ export async function POST(req: NextRequest) {
       oppCount: opps.length,
       sections: JSON.stringify(sections),
       samples: JSON.stringify(samples),
+      ipHash,
       createdAt: Date.now(),
     });
 

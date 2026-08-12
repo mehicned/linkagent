@@ -168,6 +168,9 @@ export const freeScans = pgTable("free_scans", {
   sections: text("sections").notNull().default("[]"),
   samples: text("samples").notNull().default("[]"), // JSON [{from,to,anchor}]
   claimedSiteId: integer("claimed_site_id"),
+  // Salted hash of the requester IP, kept only for rate limiting fresh
+  // scans. Never a raw IP, never used for anything else.
+  ipHash: text("ip_hash"),
   createdAt: bigint("created_at", { mode: "number" }).notNull(),
 });
 

@@ -26,7 +26,7 @@ Linkagent is open source. The platform is AGPL-3.0 and the embed script is MIT. 
 == Installation ==
 
 1. Install and activate the plugin.
-2. Create a free Linkagent account and add your site.
+2. Create a Linkagent account at linkagent.app and add your site (there is a free no-signup scan to try first; hosted plans start at $29/month, or self-host the open source platform for free).
 3. Copy the site key from the Install page in the dashboard.
 4. Paste it in Settings, then Linkagent, and save.
 
@@ -43,6 +43,10 @@ The script is about 2 KB, loads deferred, makes one small cached request, and to
 = Do the links count for SEO? =
 
 Google renders JavaScript, so injected links are seen and counted. If you prefer links in the raw HTML, Linkagent also offers a JSON export you can apply server side.
+
+= How much does it cost? =
+
+The plugin is free. The Linkagent platform offers a free no-signup site scan; hosted plans start at $29/month, and because the platform is open source (AGPL-3.0) you can also self-host it for free and point this plugin at your own instance.
 
 == Changelog ==
 
