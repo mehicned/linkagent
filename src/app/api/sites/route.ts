@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { desc, eq, and, count } from "drizzle-orm";
+import { desc, eq, and, count, gte, sum } from "drizzle-orm";
 import crypto from "node:crypto";
-import { db, sites, opportunities, pages } from "@/lib/db";
+import { db, sites, opportunities, pages, existingLinks, linkClicks } from "@/lib/db";
 import { stripWww } from "@/lib/extract";
 import { requireUser, claimUnownedSites } from "@/lib/session";
 import { getPlanState, PLAN_LIMITS } from "@/lib/plans";
@@ -11,6 +11,7 @@ export async function GET() {
   if (!user) return NextResponse.json([], { status: 200 });
   await claimUnownedSites(user.id);
   const all = await db.select().from(sites).where(eq(sites.userId, user.id)).orderBy(desc(sites.createdAt));
+  const clickCutoff = new Date(Date.now() - 30 * 86400_000).toISOString().slice(0, 10);
   const withCounts = await Promise.all(
     all.map(async (s) => {
       const [suggested] = await db
@@ -22,7 +23,27 @@ export async function GET() {
         .from(opportunities)
         .where(and(eq(opportunities.siteId, s.id), eq(opportunities.status, "approved")));
       const [pageCount] = await db.select({ n: count() }).from(pages).where(eq(pages.siteId, s.id));
-      return { ...s, suggested: suggested?.n ?? 0, approved: approved?.n ?? 0, pages: pageCount?.n ?? 0 };
+      const [orphanCount] = await db
+        .select({ n: count() })
+        .from(pages)
+        .where(and(eq(pages.siteId, s.id), eq(pages.isOrphan, 1)));
+      const [linkCount] = await db
+        .select({ n: count() })
+        .from(existingLinks)
+        .where(eq(existingLinks.siteId, s.id));
+      const [clicks] = await db
+        .select({ n: sum(linkClicks.count) })
+        .from(linkClicks)
+        .where(and(eq(linkClicks.siteId, s.id), gte(linkClicks.day, clickCutoff)));
+      return {
+        ...s,
+        suggested: suggested?.n ?? 0,
+        approved: approved?.n ?? 0,
+        pages: pageCount?.n ?? 0,
+        orphans: orphanCount?.n ?? 0,
+        existingLinks: linkCount?.n ?? 0,
+        clicks30d: Number(clicks?.n ?? 0),
+      };
     }),
   );
   return NextResponse.json(withCounts);

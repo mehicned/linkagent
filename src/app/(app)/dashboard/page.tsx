@@ -22,6 +22,9 @@ interface SiteRow {
   pages: number;
   suggested: number;
   approved: number;
+  orphans: number;
+  existingLinks: number;
+  clicks30d: number;
   createdAt: number;
 }
 
@@ -161,6 +164,8 @@ export default function DashboardPage() {
       </div>
       {error && <p className="mt-3 text-sm text-bad">{error}</p>}
 
+      {sites !== null && sites.length > 0 && <OverviewStats sites={sites} />}
+
       {sites === null ? (
         <p className="mt-16 text-center text-sm text-faint">Loading...</p>
       ) : (
@@ -221,6 +226,33 @@ function ShareSiteButton({ siteId }: { siteId: number }) {
     >
       {state === "copied" ? "Copied" : "Share"}
     </button>
+  );
+}
+
+// Account-wide analytics across every site, in the same stat-card language
+// as the per-site header.
+function OverviewStats({ sites }: { sites: SiteRow[] }) {
+  const total = (pick: (s: SiteRow) => number) => sites.reduce((sum, s) => sum + pick(s), 0);
+  const cards: { label: string; value: number; dot?: string; hint?: string }[] = [
+    { label: "Pages tracked", value: total((s) => s.pages) },
+    { label: "In-text links", value: total((s) => s.existingLinks), hint: "Contextual links found in your copy" },
+    { label: "Links added", value: total((s) => s.approved), dot: "bg-good", hint: "Approved and shipped by Linkagent" },
+    { label: "Awaiting review", value: total((s) => s.suggested), dot: "bg-accent" },
+    { label: "Orphan pages", value: total((s) => s.orphans), dot: total((s) => s.orphans) > 0 ? "bg-warn" : undefined },
+    { label: "Clicks · 30 days", value: total((s) => s.clicks30d), dot: total((s) => s.clicks30d) > 0 ? "bg-good" : undefined, hint: "Visitors who followed an added link" },
+  ];
+  return (
+    <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+      {cards.map((c) => (
+        <div key={c.label} className="card p-4" title={c.hint}>
+          <div className="num text-[22px] font-semibold">{c.value.toLocaleString()}</div>
+          <div className="mt-0.5 flex items-center gap-1.5 text-[10.5px] uppercase tracking-wider text-faint">
+            {c.dot && <span className={`h-1.5 w-1.5 rounded-full ${c.dot}`} />}
+            {c.label}
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
 
