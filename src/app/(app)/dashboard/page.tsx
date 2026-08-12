@@ -1,10 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Favicon } from "@/components/Sidebar";
 import { PlanPicker } from "@/components/PlanPicker";
+import { redditTrack } from "@/components/RedditPixel";
+import { PLAN_PRICING, type Plan } from "@/lib/plans";
 
 interface BillingState {
   plan: string;
@@ -45,6 +47,7 @@ export default function DashboardPage() {
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const purchaseTracked = useRef(false);
 
   const load = useCallback(async () => {
     const [sitesRes, billingRes] = await Promise.all([fetch("/api/sites"), fetch("/api/billing/state")]);
@@ -60,6 +63,17 @@ export default function DashboardPage() {
     const t = setInterval(load, 4000);
     return () => clearInterval(t);
   }, [load]);
+
+  // Attribute the sale once, when the webhook has landed after checkout.
+  useEffect(() => {
+    if (!fromCheckout || purchaseTracked.current || !billing?.subscribed) return;
+    purchaseTracked.current = true;
+    redditTrack("Purchase", {
+      currency: "USD",
+      value: PLAN_PRICING[billing.plan as Plan]?.monthlyUsd ?? 0,
+      itemCount: 1,
+    });
+  }, [fromCheckout, billing]);
 
   async function addSite(e: React.FormEvent) {
     e.preventDefault();

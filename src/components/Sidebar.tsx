@@ -169,23 +169,37 @@ function UserMenu({ email, name }: { email: string; name: string }) {
       {open && <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />}
       <button
         onClick={() => setOpen((v) => !v)}
-        className={`flex h-9 w-9 items-center justify-center rounded-full bg-accent/15 text-[12.5px] font-semibold text-accent ring-accent/40 transition-shadow hover:ring-2 ${
-          open ? "ring-2" : ""
+        className={`flex w-full items-center gap-2.5 rounded-xl p-1.5 text-left transition-colors hover:bg-panel2/60 ${
+          open ? "bg-panel2/60" : ""
         }`}
         aria-expanded={open}
         aria-label="Account menu"
         title={email}
       >
-        {initials}
+        <span
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent/15 text-[12.5px] font-semibold text-accent ring-accent/40 transition-shadow ${
+            open ? "ring-2" : ""
+          }`}
+        >
+          {initials}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[13px] font-medium text-body">{name || email}</span>
+          {name && <span className="block truncate text-[11px] text-faint">{email}</span>}
+        </span>
+        <svg
+          viewBox="0 0 20 20"
+          className={`h-4 w-4 shrink-0 text-faint transition-transform ${open ? "rotate-180" : ""}`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+        >
+          <path d="m6.5 12 3.5-4 3.5 4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </button>
 
       {open && (
-        <div className="card absolute bottom-full left-3 z-50 mb-2 w-52 p-1.5 shadow-2xl">
-          <div className="px-3 pb-2 pt-1.5">
-            <p className="truncate text-[13px] font-medium">{name || email}</p>
-            {name && <p className="truncate text-[11.5px] text-faint">{email}</p>}
-          </div>
-          <div className="mx-2 mb-1 border-t border-line" />
+        <div className="card absolute bottom-full left-3 right-3 z-50 mb-2 p-1.5 shadow-2xl">
           <button onClick={openBilling} className={item}>
             <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6">
               <rect x="2.5" y="5" width="15" height="10.5" rx="2" />
