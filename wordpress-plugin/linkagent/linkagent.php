@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Linkagent
+ * Plugin Name: Linkagent - Internal Link Suggestions and Orphan Pages
  * Plugin URI: https://github.com/mehicned/linkagent
  * Description: Internal linking on autopilot. Finds the published posts nothing links to, and serves approved internal links by wrapping text already on your pages. No content rewrites, no layout shift.
  * Version: 1.0.0

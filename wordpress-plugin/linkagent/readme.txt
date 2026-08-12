@@ -1,8 +1,8 @@
-=== Linkagent - Internal Links, Orphan Pages and Link Suggestions ===
-Contributors: linkagent
+=== Linkagent - Internal Link Suggestions and Orphan Pages ===
+Contributors: mehicned
 Tags: internal links, internal linking, seo, link suggestions, orphan pages
 Requires at least: 5.8
-Tested up to: 6.7
+Tested up to: 7.0
 Stable tag: 1.0.0
 Requires PHP: 7.4
 License: GPLv2 or later
@@ -31,7 +31,25 @@ What the script does:
 * Loads deferred and works while the browser is idle. About 2 KB, no layout shift.
 * New posts get linked automatically on every re-crawl. Your approvals always carry over.
 
-Linkagent is open source. The platform is AGPL-3.0 and the embed script is MIT. You can read every line of the code that runs on your site, or self-host the whole thing.
+Linkagent is open source. The platform is AGPL-3.0 and the embed script is MIT. You can read every line of the code that runs on your site, or self-host the whole thing. The source is at https://github.com/mehicned/linkagent.
+
+= External services =
+
+The orphan report needs no external service: it runs entirely inside your WordPress install.
+
+Link delivery does use one. When you save a site key, this plugin adds a script tag pointing at the Linkagent service (linkagent.app by default, or your own instance if you self-host). That script is what serves your approved links, and it is loaded from the service because the approved link set lives there and changes whenever you approve or reject a suggestion.
+
+What is sent to the service, and when:
+
+* On each public page view, the browser requests the script and the approved link set for your site key. The request carries your site key and the address of the page being viewed.
+* When a visitor clicks an injected link, the script sends a counter: the site key, and the two page paths involved. No cookies, no visitor identity, no fingerprinting.
+* Nothing is sent at all until you save a site key, and removing the key stops it completely.
+
+Service: Linkagent, https://linkagent.app
+Terms: https://linkagent.app/terms
+Privacy policy: https://linkagent.app/privacy
+
+Crawling of your site happens on the Linkagent service, not through this plugin, and only for sites you add to your own account.
 
 == Installation ==
 
@@ -70,11 +88,6 @@ The plugin is free, including the orphan report. The Linkagent platform offers a
 = How do I self-host? =
 
 Set the Server field in the plugin settings to your own Linkagent instance. The code is at github.com/mehicned/linkagent.
-
-== Screenshots ==
-
-1. The internal links report: every published post with nothing pointing at it.
-2. Plugin settings, where the site key from your Linkagent dashboard goes.
 
 == Changelog ==
 
