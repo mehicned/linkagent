@@ -75,7 +75,7 @@ export function AuthForm({ mode }: { mode: "signup" | "login" }) {
         {mode === "signup"
           ? scanToken
             ? "Your scan is ready. Sign up to see every link and go live."
-            : "Free and open source. No card needed."
+            : "Create your account, pick a plan, and go live in minutes."
           : "Sign in to your dashboard."}
       </p>
 

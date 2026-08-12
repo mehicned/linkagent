@@ -4,6 +4,13 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Favicon } from "@/components/Sidebar";
+import { PlanPicker } from "@/components/PlanPicker";
+
+interface BillingState {
+  plan: string;
+  subscribed: boolean;
+  allowed: boolean;
+}
 
 interface SiteRow {
   id: number;
@@ -30,16 +37,22 @@ const STATUS_LABEL: Record<string, string> = {
 export default function DashboardPage() {
   const router = useRouter();
   const [sites, setSites] = useState<SiteRow[] | null>(null);
+  const [billing, setBilling] = useState<BillingState | null>(null);
+  const [fromCheckout, setFromCheckout] = useState(false);
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
   const load = useCallback(async () => {
-    const res = await fetch("/api/sites");
-    if (res.ok) setSites(await res.json());
+    const [sitesRes, billingRes] = await Promise.all([fetch("/api/sites"), fetch("/api/billing/state")]);
+    if (sitesRes.ok) setSites(await sitesRes.json());
+    if (billingRes.ok) setBilling(await billingRes.json());
   }, []);
 
   useEffect(() => {
+    // Arrived back from Stripe Checkout: the webhook may land a second or
+    // two after the redirect, so show an activating state while polling.
+    setFromCheckout(new URLSearchParams(window.location.search).get("billing") === "success");
     load();
     const t = setInterval(load, 4000);
     return () => clearInterval(t);
@@ -62,6 +75,68 @@ export default function DashboardPage() {
       return;
     }
     router.push(`/sites/${data.id}`);
+  }
+
+  // Billing gate: no active subscription means the dashboard is the plan
+  // picker (or a brief activating state right after checkout).
+  if (billing && !billing.allowed && !billing.subscribed) {
+    return (
+      <div className="flex min-h-[calc(100vh-8rem)] flex-col justify-center pt-10">
+        {fromCheckout ? (
+          <div className="text-center">
+            <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-line2 border-t-accent" />
+            <h1 className="mt-5 text-[20px] font-semibold tracking-[-0.02em]">Activating your plan...</h1>
+            <p className="mt-1.5 text-sm text-muted">Payment received. This usually takes a few seconds.</p>
+          </div>
+        ) : (
+          <PlanPicker heading="Pick a plan to get started" />
+        )}
+      </div>
+    );
+  }
+
+  // First-site onboarding: one input, front and center.
+  if (sites !== null && sites.length === 0) {
+    return (
+      <div className="flex min-h-[calc(100vh-8rem)] flex-col justify-center pt-10">
+        <div className="mx-auto w-full max-w-xl text-center">
+          <h1 className="text-[30px] font-semibold tracking-[-0.02em]">
+            Let&apos;s link <span className="text-accent">your site</span>.
+          </h1>
+          <p className="mx-auto mt-2 max-w-md text-[15px] text-muted">
+            Paste your URL. Linkagent reads the structure first and lets you choose what gets linked before
+            the full crawl runs.
+          </p>
+          <form onSubmit={addSite} className="mx-auto mt-7 flex max-w-md gap-2">
+            <input
+              autoFocus
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              placeholder="yoursite.com"
+              className="card flex-1 rounded-lg px-3.5 py-2.5 text-[15px] outline-none placeholder:text-faint focus:border-line2"
+              spellCheck={false}
+            />
+            <button type="submit" disabled={busy || !url.trim()} className="btn btn-primary px-5">
+              {busy ? "One moment..." : "Analyze"}
+            </button>
+          </form>
+          {error && <p className="mt-3 text-sm text-bad">{error}</p>}
+          <div className="mx-auto mt-10 flex max-w-lg items-start justify-between gap-4 text-left">
+            {[
+              ["01", "Scan", "We map your sitemap and sections in seconds."],
+              ["02", "Review", "Approve suggested links with real anchors from your copy."],
+              ["03", "Ship", "One 2 KB script or the WordPress plugin puts them live."],
+            ].map(([n, title, body]) => (
+              <div key={n} className="flex-1">
+                <div className="mono text-xs text-faint">{n}</div>
+                <div className="mt-1 text-[13.5px] font-medium">{title}</div>
+                <div className="mt-0.5 text-[12.5px] leading-relaxed text-muted">{body}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -88,14 +163,6 @@ export default function DashboardPage() {
 
       {sites === null ? (
         <p className="mt-16 text-center text-sm text-faint">Loading...</p>
-      ) : sites.length === 0 ? (
-        <div className="card mt-10 p-12 text-center">
-          <h2 className="text-[17px] font-medium">Add your first site</h2>
-          <p className="mx-auto mt-1.5 max-w-sm text-sm text-muted">
-            Paste a URL above. Linkagent scans the structure first, and you pick which sections get
-            linked before the full crawl runs.
-          </p>
-        </div>
       ) : (
         <div className="mt-8 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {sites.map((s) => (

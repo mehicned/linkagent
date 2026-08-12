@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Create your account",
-  description: "Create a free Linkagent account and fix your internal linking.",
+  description: "Create your Linkagent account and fix your internal linking.",
   path: "/signup",
   noindex: true,
 });

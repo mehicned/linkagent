@@ -156,21 +156,9 @@ function UserMenu({ email, name }: { email: string; name: string }) {
     .map((part) => part[0]!.toUpperCase())
     .join("");
 
-  async function openBilling() {
-    // Subscribed users get the Stripe portal; everyone else the pricing page.
-    try {
-      const res = await fetch("/api/billing/portal", { method: "POST" });
-      if (res.ok) {
-        const data = await res.json();
-        if (data.url) {
-          window.location.href = data.url;
-          return;
-        }
-      }
-    } catch {
-      /* fall through */
-    }
-    router.push("/pricing");
+  function openBilling() {
+    setOpen(false);
+    router.push("/billing");
   }
 
   const item =

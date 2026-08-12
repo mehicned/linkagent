@@ -40,15 +40,14 @@ export default function TermsPage() {
           <h2>Plans, billing, and refunds</h2>
           <p>
             Hosted plans are billed monthly at the prices shown on the <Link href="/pricing">pricing page</Link>.
-            Until checkout launches, accounts run in early access on Starter terms at no charge; when billing
-            launches you will choose a plan before anything is billed, and no card is charged without you
-            explicitly entering payment details.
+            You choose a plan at checkout, and no card is ever charged without you explicitly entering payment
+            details. The free scan requires neither an account nor a card.
           </p>
           <p>
-            Once billing is live: you can cancel anytime and keep access until the end of the paid period. If
-            you are unhappy in your first 14 days on a paid plan, email us for a full refund of your first
-            payment. When a subscription ends, links served by our script stop being delivered; your data
-            remains exportable and you can migrate to a self-hosted instance at any time.
+            You can cancel anytime and keep access until the end of the paid period. If you are unhappy in
+            your first 14 days on a paid plan, email us for a full refund of your first payment. When a
+            subscription ends, links served by our script stop being delivered; your data remains exportable
+            and you can migrate to a self-hosted instance at any time.
           </p>
 
           <h2>Your content and data</h2>

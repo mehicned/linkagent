@@ -83,13 +83,13 @@ const FAQS = [
     q: "When am I charged?",
     a: (
       <>
-        Checkout is rolling out now. Until it is live, new accounts run in early access on Starter terms with no
-        charge; when billing launches you pick a plan before anything is billed. Nobody is ever charged without
-        explicitly entering payment details.
+        When you pick a plan at checkout, and monthly after that. The free scan needs no account and no card,
+        and if you are unhappy in your first 14 days on a paid plan, email us for a full refund of your first
+        payment.
       </>
     ),
     aText:
-      "Checkout is rolling out now. Until it is live, new accounts run in early access on Starter terms with no charge. When billing launches you pick a plan before anything is billed.",
+      "When you pick a plan at checkout, and monthly after that. The free scan needs no account and no card, and there is a 14-day money-back guarantee on your first payment.",
   },
   {
     q: "What happens to my links if I cancel?",
@@ -225,8 +225,7 @@ export default function PricingPage() {
       </div>
 
       <p className="mt-6 text-center text-[13px] text-faint">
-        Checkout is rolling out: new accounts currently run in early access on Starter terms, and you will
-        choose a plan before anything is billed.
+        Cancel anytime · 14-day money-back on your first payment · the free scan never needs a card
       </p>
 
       <div className="mt-16">
