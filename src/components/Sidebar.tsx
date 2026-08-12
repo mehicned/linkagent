@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Logo } from "@/components/Logo";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { useTheme, SunIcon, MoonIcon } from "@/components/ThemeToggle";
 import { SITE_SUBNAV } from "@/components/siteNav";
 import { useSession, signOut } from "@/lib/auth-client";
 
@@ -137,45 +137,106 @@ export function Sidebar() {
         {sites.length === 0 && <p className="px-3 py-2 text-xs text-faint">No sites yet.</p>}
       </nav>
 
-      <div className="border-t border-line p-3">
-        <div className="flex items-center justify-between gap-2 px-1">
-          <span className="truncate text-xs text-faint">{session?.user.email}</span>
-          <ThemeToggle className="shrink-0" />
-          <button
-            onClick={async () => {
-              // Subscribed users get the Stripe portal; everyone else the
-              // pricing page.
-              try {
-                const res = await fetch("/api/billing/portal", { method: "POST" });
-                if (res.ok) {
-                  const data = await res.json();
-                  if (data.url) {
-                    window.location.href = data.url;
-                    return;
-                  }
-                }
-              } catch {
-                /* fall through */
-              }
-              router.push("/pricing");
-            }}
-            className="btn btn-ghost btn-sm shrink-0"
-            title="Manage your plan and invoices"
-          >
-            Billing
+      <UserMenu email={session?.user.email ?? ""} name={session?.user.name ?? ""} />
+    </aside>
+  );
+}
+
+// Avatar menu in the sidebar footer: billing, theme, back to the site, and
+// sign out, in one place.
+function UserMenu({ email, name }: { email: string; name: string }) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const { theme, toggle } = useTheme();
+
+  const initials = (name || email || "?")
+    .split(/[\s@._-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]!.toUpperCase())
+    .join("");
+
+  async function openBilling() {
+    // Subscribed users get the Stripe portal; everyone else the pricing page.
+    try {
+      const res = await fetch("/api/billing/portal", { method: "POST" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.url) {
+          window.location.href = data.url;
+          return;
+        }
+      }
+    } catch {
+      /* fall through */
+    }
+    router.push("/pricing");
+  }
+
+  const item =
+    "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm text-muted transition-colors hover:bg-panel2/60 hover:text-body";
+
+  return (
+    <div className="relative border-t border-line p-3">
+      {open && <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />}
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-panel2/60"
+        aria-expanded={open}
+      >
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/15 text-[12px] font-semibold text-accent">
+          {initials}
+        </span>
+        <span className="min-w-0 flex-1 text-left">
+          <span className="block truncate text-[13px] font-medium">{name || email}</span>
+          {name && <span className="block truncate text-[11.5px] text-faint">{email}</span>}
+        </span>
+        <svg
+          viewBox="0 0 20 20"
+          className={`h-3.5 w-3.5 shrink-0 text-faint transition-transform ${open ? "rotate-180" : ""}`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+        >
+          <path d="m5 12.5 5-5 5 5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+
+      {open && (
+        <div className="card absolute bottom-full left-3 right-3 z-50 mb-2 p-1.5 shadow-2xl">
+          <button onClick={openBilling} className={item}>
+            <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <rect x="2.5" y="5" width="15" height="10.5" rx="2" />
+              <path d="M2.5 8.5h15" />
+            </svg>
+            Billing & plan
           </button>
+          <button onClick={toggle} className={item}>
+            {theme === "light" ? <MoonIcon /> : <SunIcon />}
+            {theme === "light" ? "Dark mode" : "Light mode"}
+          </button>
+          <Link href="/" onClick={() => setOpen(false)} className={item}>
+            <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <path d="M3 9.5 10 3l7 6.5M5 8v8h10V8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            View site
+          </Link>
+          <div className="mx-2 my-1 border-t border-line" />
           <button
             onClick={async () => {
               await signOut();
               router.push("/");
               router.refresh();
             }}
-            className="btn btn-ghost btn-sm shrink-0"
+            className={item}
           >
+            <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <path d="M12.5 6.5v-2h-8v11h8v-2M8 10h9m0 0-2.5-2.5M17 10l-2.5 2.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
             Sign out
           </button>
         </div>
-      </div>
-    </aside>
+      )}
+    </div>
   );
 }

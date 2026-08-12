@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/marketing/JsonLd";
 import { ScanWidget } from "@/components/marketing/ScanWidget";
-import { SignedInRedirect } from "@/components/marketing/SignedInRedirect";
 import { HeroVisual } from "@/components/marketing/HeroVisual";
 import { HowItWorks } from "@/components/marketing/Steps";
 import { Faq } from "@/components/marketing/Faq";
@@ -108,7 +107,6 @@ export default function Landing() {
   return (
     <div>
       <JsonLd data={[organizationSchema(), softwareApplicationSchema()]} />
-      <SignedInRedirect />
 
       <section className="grid items-center gap-12 pt-20 pb-12 lg:grid-cols-[minmax(0,1fr)_420px]">
         <div>
