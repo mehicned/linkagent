@@ -17,12 +17,16 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
  * Posts a message to the configured webhook's channel.
  * `text` is the notification fallback and is what shows in the sidebar preview,
  * so it has to stand on its own even when `blocks` render.
+ *
+ * Returns whether the message actually reached Slack. Callers on a critical
+ * path (signup) ignore it; callers that promised a human their message was
+ * delivered (the feedback widget) must not claim success when this is false.
  */
-export async function notifySlack(message: { text: string; blocks?: Block[] }): Promise<void> {
+export async function notifySlack(message: { text: string; blocks?: Block[] }): Promise<boolean> {
   const url = process.env.SLACK_WEBHOOK_URL;
   if (!url) {
     console.warn(`[slack] SLACK_WEBHOOK_URL not set; dropped: ${message.text}`);
-    return;
+    return false;
   }
 
   const controller = new AbortController();
@@ -39,10 +43,13 @@ export async function notifySlack(message: { text: string; blocks?: Block[] }): 
     if (!res.ok) {
       const detail = await res.text().catch(() => "");
       console.warn(`[slack] webhook responded ${res.status} ${detail}`.trim());
+      return false;
     }
+    return true;
   } catch (err) {
     const reason = err instanceof Error ? err.message : String(err);
     console.warn(`[slack] webhook request failed: ${reason}`);
+    return false;
   } finally {
     clearTimeout(timer);
   }
@@ -136,12 +143,12 @@ export async function notifyFeedback(input: {
   page: string;
   mood: FeedbackMood;
   email?: string | null;
-}): Promise<void> {
+}): Promise<boolean> {
   const { message, page, mood, email } = input;
   const { emoji, label } = MOOD[mood] ?? MOOD.meh;
   const from = email ? esc(email) : "signed out";
 
-  await notifySlack({
+  return notifySlack({
     text: `Feedback from ${from} on ${page}: ${message.slice(0, 140)}`,
     blocks: [
       {

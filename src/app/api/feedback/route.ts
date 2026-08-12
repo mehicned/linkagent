@@ -20,6 +20,14 @@ export async function POST(req: NextRequest) {
 
   // Signed out is fine; the widget still works, Slack just says so.
   const user = await requireUser();
-  await notifyFeedback({ message, page: page || "unknown", mood, email: user?.email });
+  const delivered = await notifyFeedback({ message, page: page || "unknown", mood, email: user?.email });
+  // Never answer "thanks, got it" for a message that went nowhere. The widget
+  // keeps what they typed so a retry costs nothing.
+  if (!delivered) {
+    return NextResponse.json(
+      { error: "We could not deliver that just now. Your text is still here, try again in a moment." },
+      { status: 502 },
+    );
+  }
   return NextResponse.json({ ok: true });
 }
