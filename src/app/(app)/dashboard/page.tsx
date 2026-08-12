@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Favicon } from "@/components/Sidebar";
 import { PlanPicker } from "@/components/PlanPicker";
-import { redditTrack } from "@/components/RedditPixel";
+import { trackPurchase } from "@/lib/analytics";
 import { PLAN_PRICING, type Plan } from "@/lib/plans";
 
 interface BillingState {
@@ -68,11 +68,7 @@ export default function DashboardPage() {
   useEffect(() => {
     if (!fromCheckout || purchaseTracked.current || !billing?.subscribed) return;
     purchaseTracked.current = true;
-    redditTrack("Purchase", {
-      currency: "USD",
-      value: PLAN_PRICING[billing.plan as Plan]?.monthlyUsd ?? 0,
-      itemCount: 1,
-    });
+    trackPurchase(billing.plan, PLAN_PRICING[billing.plan as Plan]?.monthlyUsd ?? 0);
   }, [fromCheckout, billing]);
 
   async function addSite(e: React.FormEvent) {

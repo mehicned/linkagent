@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
-import { redditTrack } from "@/components/RedditPixel";
+import { trackSignup } from "@/lib/analytics";
 
 export function AuthForm({ mode }: { mode: "signup" | "login" }) {
   const router = useRouter();
@@ -62,7 +62,7 @@ export function AuthForm({ mode }: { mode: "signup" | "login" }) {
       setBusy(false);
       return;
     }
-    if (mode === "signup") redditTrack("SignUp");
+    if (mode === "signup") trackSignup();
     await afterAuth();
   }
 

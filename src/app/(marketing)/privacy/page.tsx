@@ -42,12 +42,12 @@ export default function PrivacyPage() {
           </p>
           <p><strong>Technical logs.</strong> Standard server logs (IP, user agent, timestamps) retained briefly by our hosting provider for security and debugging.</p>
           <p>
-            <strong>Advertising measurement.</strong> When we run ads, our marketing pages load the Reddit
-            advertising pixel so we can tell which campaigns lead to signups. It records page views, account
-            creation, and subscription purchases against a Reddit-assigned identifier. It runs only on
-            linkagent.app, never in the embed script on your site, and self-hosted instances never load it (it
-            is off unless an advertising ID is configured). You can block it with any content blocker without
-            affecting the product.
+            <strong>Analytics and advertising measurement.</strong> Our own pages load Google Analytics 4 and,
+            while we are running ads, the Reddit advertising pixel. They record page views, account creation,
+            and subscription purchases so we know which pages and campaigns work. Google Analytics sets cookies
+            in your browser for this. Both run only on linkagent.app, never in the embed script on your site,
+            and self-hosted instances load neither (each is off unless its ID is configured). You can block
+            them with any content blocker without affecting the product.
           </p>
 
           <h2>AI processing</h2>
@@ -61,9 +61,9 @@ export default function PrivacyPage() {
           <h2>Service providers</h2>
           <p>
             We use Vercel (hosting), Neon (database), Anthropic (AI processing), Google (Search Console API,
-            only if you connect it), Resend (transactional email), Stripe (payments), and Reddit (advertising
-            measurement, on our marketing pages only). Stripe processes card details directly; we never store
-            card numbers ourselves.
+            only if you connect it), Resend (transactional email), Stripe (payments), Google Analytics and
+            Reddit (site analytics and advertising measurement, on our own pages only). Stripe processes card
+            details directly; we never store card numbers ourselves.
           </p>
 
           <h2>Retention and deletion</h2>
