@@ -1,4 +1,4 @@
-=== Linkagent - Internal Link Suggestions and Orphan Pages ===
+=== Linkagent ===
 Contributors: mehicned
 Tags: internal links, internal linking, seo, link suggestions, orphan pages
 Requires at least: 5.8

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Favicon } from "@/components/Sidebar";
 import { PlanPicker } from "@/components/PlanPicker";
 import { trackPurchase } from "@/lib/analytics";
-import { PLAN_PRICING, type Plan } from "@/lib/plans";
+import { PLAN_PRICING, type Plan } from "@/lib/plan-config";
 
 interface BillingState {
   plan: string;
