@@ -48,6 +48,7 @@ export default function DashboardPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const purchaseTracked = useRef(false);
+  const intentHandled = useRef(false);
 
   const load = useCallback(async () => {
     const [sitesRes, billingRes] = await Promise.all([fetch("/api/sites"), fetch("/api/billing/state")]);
@@ -63,6 +64,42 @@ export default function DashboardPage() {
     const t = setInterval(load, 4000);
     return () => clearInterval(t);
   }, [load]);
+
+  // Landed here straight from the email-verification link, carrying whatever
+  // they were doing before signup: a scan to claim, or a plan to pay for.
+  useEffect(() => {
+    if (intentHandled.current) return;
+    const params = new URLSearchParams(window.location.search);
+    const claim = params.get("claim");
+    const checkout = params.get("checkout");
+    if (!claim && !checkout) return;
+    intentHandled.current = true;
+    window.history.replaceState({}, "", "/dashboard");
+
+    (async () => {
+      if (claim) {
+        const res = await fetch(`/api/scan/${claim}/claim`, { method: "POST" });
+        if (res.ok) {
+          const data = await res.json();
+          router.push(`/sites/${data.siteId}`);
+          return;
+        }
+      }
+      if (checkout) {
+        const res = await fetch("/api/billing/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ plan: checkout }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.url) window.location.href = data.url;
+        }
+      }
+    })().catch(() => {
+      /* fall through to the normal dashboard */
+    });
+  }, [router]);
 
   // Attribute the sale once, when the webhook has landed after checkout.
   useEffect(() => {

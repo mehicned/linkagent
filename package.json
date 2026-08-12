@@ -9,7 +9,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "lint:content": "node scripts/check-content-links.mjs"
+    "lint:content": "node scripts/check-content-links.mjs",
+    "test:slack": "node scripts/test-slack.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.57.0",

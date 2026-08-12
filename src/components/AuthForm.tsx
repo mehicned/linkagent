@@ -15,6 +15,8 @@ export function AuthForm({ mode }: { mode: "signup" | "login" }) {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+  const [resent, setResent] = useState(false);
 
   async function afterAuth() {
     // Arrived from a pricing CTA: resume checkout for the chosen plan.
@@ -47,6 +49,14 @@ export function AuthForm({ mode }: { mode: "signup" | "login" }) {
     router.push("/dashboard");
   }
 
+  // Where verification drops them once they click the link in the email.
+  // The intent they arrived with survives the round trip.
+  const callbackURL = scanToken
+    ? `/dashboard?claim=${scanToken}`
+    : plan
+      ? `/dashboard?checkout=${plan}`
+      : "/dashboard";
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (busy) return;
@@ -54,16 +64,66 @@ export function AuthForm({ mode }: { mode: "signup" | "login" }) {
     setError("");
     const fn =
       mode === "signup"
-        ? authClient.signUp.email({ email, password, name: email.split("@")[0] })
-        : authClient.signIn.email({ email, password });
+        ? authClient.signUp.email({ email, password, name: email.split("@")[0], callbackURL })
+        : authClient.signIn.email({ email, password, callbackURL });
     const { error: err } = await fn;
     if (err) {
+      // Signing in before confirming: better-auth has just sent a fresh link,
+      // so say that rather than showing a bare "forbidden".
+      if (err.status === 403) {
+        setSent(true);
+        setBusy(false);
+        return;
+      }
       setError(err.message ?? "Something went wrong.");
       setBusy(false);
       return;
     }
-    if (mode === "signup") trackSignup();
+    // Signup creates no session until the address is confirmed.
+    if (mode === "signup") {
+      trackSignup();
+      setSent(true);
+      setBusy(false);
+      return;
+    }
     await afterAuth();
+  }
+
+  async function resend() {
+    if (busy) return;
+    setBusy(true);
+    await authClient.sendVerificationEmail({ email, callbackURL }).catch(() => null);
+    setBusy(false);
+    setResent(true);
+  }
+
+  if (sent) {
+    return (
+      <div className="mx-auto flex min-h-[calc(100vh-11rem)] w-full max-w-sm flex-col justify-center">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/15 text-accent">
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7">
+            <rect x="3" y="5" width="18" height="14" rx="2.5" />
+            <path d="m3.5 7 8.5 6 8.5-6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+        <h1 className="mt-5 text-[24px] font-semibold tracking-[-0.02em]">Confirm your email</h1>
+        <p className="mt-2 text-[15px] leading-relaxed text-muted">
+          We sent a link to <span className="text-body">{email}</span>. Click it and your account is ready.
+          {scanToken ? " Your scan is waiting on the other side." : ""}
+        </p>
+        <p className="mt-4 text-sm text-faint">
+          Nothing yet? Check spam, then{" "}
+          <button
+            onClick={resend}
+            disabled={busy || resent}
+            className="text-muted underline underline-offset-4 hover:text-body disabled:no-underline"
+          >
+            {resent ? "sent again" : "send it again"}
+          </button>
+          .
+        </p>
+      </div>
+    );
   }
 
   const other = scanToken ? `?scan=${scanToken}` : plan ? `?plan=${plan}` : "";
