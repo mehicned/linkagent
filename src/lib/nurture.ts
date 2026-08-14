@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { and, eq, isNull, lte } from "drizzle-orm";
 import { db, freeScans, scanLeads } from "@/lib/db";
-import { sendEmail, emailShell } from "@/lib/email";
+import { sendEmail, emailShell, emailButton } from "@/lib/email";
 import { SITE_URL } from "@/lib/seo";
 
 // The follow-up sequence for someone who asked us to email their free scan.
@@ -29,8 +29,6 @@ function textFooter(lead: Lead): string {
   return `\n\n---\nYou asked for this report at linkagent.app.\nUnsubscribe: ${SITE_URL}/unsubscribe?t=${lead.token}`;
 }
 
-const btn = (href: string, label: string) =>
-  `<a href="${href}" style="display:inline-block;background:#84cc16;color:#09090b;font-weight:600;font-size:14px;text-decoration:none;padding:10px 18px;border-radius:8px">${label}</a>`;
 
 /** Renders one stage. Returns null when there is nothing worth sending. */
 function compose(stage: number, scan: Scan, lead: Lead) {
@@ -38,7 +36,7 @@ function compose(stage: number, scan: Scan, lead: Lead) {
   const samples = JSON.parse(scan.samples) as Sample[];
   const orphans = JSON.parse(scan.orphanSamples) as string[];
   const host = scan.host;
-  const p = (t: string) => `<p style="color:#c8c8cf;font-size:14.5px;line-height:1.6;margin:0 0 14px">${t}</p>`;
+  const p = (t: string) => `<p style="margin:0 0 14px">${t}</p>`;
 
   if (stage === 0) {
     const list = samples
@@ -62,8 +60,9 @@ function compose(stage: number, scan: Scan, lead: Lead) {
           p(`The three strongest:`) +
           `<ul style="padding-left:18px;margin:0 0 18px">${list}</ul>` +
           p(`Every anchor there already appears word-for-word in your own sentences. Linkagent never invents text.`) +
-          btn(report, "Open your report") +
+          emailButton(report, "Open your report") +
           footer(lead),
+        `The three strongest links we found on ${host}, and where they go.`,
       ),
     };
   }
@@ -91,8 +90,9 @@ function compose(stage: number, scan: Scan, lead: Lead) {
           `<div style="background:#09090b;border:1px solid #1e1e23;border-radius:10px;padding:16px;color:#c8c8cf;font-size:14.5px;line-height:1.65;margin-bottom:16px">${highlighted}</div>` +
           p(`Linkagent turns <span style="color:#a3e635">${esc(s.anchor)}</span> into a link to <b style="color:#f2f2f3">${esc(s.to)}</b>. Nothing else changes: no rewriting, no new sentences, no plugin needed.`) +
           p(`You approve each suggestion, and approved links go live through a 2 KB script or a JSON export you apply server side.`) +
-          btn(report, "See the rest") +
+          emailButton(report, "See the rest") +
           footer(lead),
+        "One suggestion, shown inside your own sentence.",
       ),
     };
   }
@@ -116,8 +116,9 @@ function compose(stage: number, scan: Scan, lead: Lead) {
         p(`Of the ${scan.pagesScanned} pages we sampled on <b style="color:#f2f2f3">${host}</b>, <b style="color:#f2f2f3">${scan.orphanCount}</b> had no inbound link from the body text of any other page we read.`) +
           (list ? `<ul style="padding-left:18px;margin:0 0 16px">${list}</ul>` : "") +
           p(`Nav and footer links are excluded on purpose. They sit on every page, so they say nothing about which pages matter, and search engines treat them accordingly. A page whose only inbound links are boilerplate is a page you're asking Google to ignore.`) +
-          btn(`${SITE_URL}/blog/internal-linking`, "Why orphan pages cost you") +
+          emailButton(`${SITE_URL}/blog/internal-linking`, "Why orphan pages cost you") +
           footer(lead),
+        "Nav and footer links don't count. Here's what does.",
       ),
     };
   }
@@ -134,9 +135,10 @@ function compose(stage: number, scan: Scan, lead: Lead) {
       `Fixing ${host} for real`,
       p(`Two weeks ago we found <b style="color:#f2f2f3">${scan.oppCount}</b> missing internal links on ${host}. They are probably still missing.`) +
         p(`A full crawl covers the whole site rather than the ${scan.pagesScanned} pages we sampled, and scheduled re-crawls keep new posts linked without you thinking about it. $29/month, <b style="color:#f2f2f3">LAUNCH50</b> takes half off the first month, cancel any time, 14-day money-back guarantee.`) +
-        btn(`${SITE_URL}/signup?scan=${scan.token}`, "Fix the whole site") +
+        emailButton(`${SITE_URL}/signup?scan=${scan.token}`, "Fix the whole site") +
         p(`<br>Rather run it yourself? Linkagent is open source under AGPL-3.0 and self-hosting is free forever, same code, no gates: <a href="https://github.com/mehicned/linkagent" style="color:#a3e635">github.com/mehicned/linkagent</a>`) +
         footer(lead),
+      "Half off your first month with LAUNCH50, or self-host it free.",
     ),
   };
 }

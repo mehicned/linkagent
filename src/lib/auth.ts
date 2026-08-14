@@ -1,6 +1,6 @@
 import { betterAuth } from "better-auth";
 import { Pool } from "pg";
-import { sendEmail, emailShell } from "./email";
+import { sendEmail, emailShell, emailButton } from "./email";
 import { describeSignupSource, notifySignup } from "./slack";
 
 const connectionString = (process.env.DATABASE_URL ?? "").replace(/\s+/g, "");
@@ -28,8 +28,9 @@ export const auth = betterAuth({
         text: `Someone (hopefully you) requested a password reset for your Linkagent account.\n\nReset it here: ${url}\n\nThe link expires in one hour. If you didn't request this, ignore this email; your password is unchanged.`,
         html: emailShell(
           "Reset your password",
-          `<p style="color:#9a9aa3;font-size:14px;line-height:1.6;margin:0 0 20px">Someone (hopefully you) requested a password reset for your Linkagent account. The link expires in one hour; if this wasn't you, just ignore this email.</p>
-           <a href="${url}" style="display:inline-block;background:#84cc16;color:#0a0a0c;font-weight:600;font-size:14px;padding:10px 22px;border-radius:8px;text-decoration:none">Reset password</a>`,
+          `<p style="margin:0 0 20px">Someone (hopefully you) requested a password reset for your Linkagent account. The link expires in one hour; if this wasn't you, just ignore this email and your password stays as it is.</p>
+           ${emailButton(url, "Reset password")}`,
+          "The link expires in one hour.",
         ),
       });
     },
@@ -48,8 +49,9 @@ export const auth = betterAuth({
         text: `Confirm this address and your Linkagent account is ready:\n\n${url}\n\nThe link expires in 24 hours. If you didn't sign up, ignore this email.`,
         html: emailShell(
           "Confirm your email",
-          `<p style="color:#9a9aa3;font-size:14px;line-height:1.6;margin:0 0 20px">One click and your Linkagent account is ready. The link expires in 24 hours; if you didn't sign up, just ignore this email.</p>
-           <a href="${url}" style="display:inline-block;background:#84cc16;color:#0a0a0c;font-weight:600;font-size:14px;padding:10px 22px;border-radius:8px;text-decoration:none">Confirm email</a>`,
+          `<p style="margin:0 0 20px">One click and your Linkagent account is ready. The link expires in 24 hours; if you didn't sign up, just ignore this email.</p>
+           ${emailButton(url, "Confirm email")}`,
+          "One click and your account is ready.",
         ),
       });
     },
